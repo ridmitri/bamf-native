@@ -14,6 +14,7 @@
     "classnames": "^2.3.2",
     "expo": "~46.0.13",
     "expo-constants": "^13.2.4",
+    "expo-linear-gradient": "^11.4.0",
     "expo-status-bar": "~1.4.0",
     "expo-storage": "^46.0.0",
     "react": "18.0.0",

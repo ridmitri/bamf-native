@@ -1,5 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
-import { Image, Text, View, Pressable } from "react-native";
+import {
+  Image,
+  Text,
+  View,
+  Pressable,
+  ScrollView,
+  SafeAreaView,
+} from "react-native";
 import cn from "classnames";
 import { roundRobin } from "./utils/roundRobin";
 import {
@@ -114,10 +121,10 @@ function PostMain(props) {
   // const done = new Set(progress.map((item) => item.id));
   const cleanPic = getPicture(current.id);
   return (
-    <View style={styles.layout}>
-      <View style={styles.header}>
-        <View style={styles.h2}>
-          <Text style={styles.subheader}>Frage</Text>
+    <SafeAreaView style={{ flex: 1 }}>
+      <ScrollView style={styles.layout}>
+        <View style={styles.header}>
+          <Text style={styles.subheader}>Frage {currentIndex + 1}/310</Text>
           {/* <select
             onChange={(e) => onGoto(0, Number(e.target.value))()}
             value={currentIndex}
@@ -128,46 +135,42 @@ function PostMain(props) {
               </option>
             ))}
           </select> */}
-          <Text>{currentIndex + 1}/ 310</Text>
+          <Text style={styles.subheader}>Pontos {score.size}</Text>
         </View>
-        <Text style={styles.h2}>
-          <Text style={styles.subheader}>Pontos</Text> {score.size}
-        </Text>
-      </View>
-      <View style={styles.container}>
-        <View style={styles.wrapper}>
-          <Text style={styles.h3}>{current.question}</Text>
-          {cleanPic && <Image style={styles.picture} source={cleanPic} />}
-          <Pressable onPress={onToggleImage} style={styles.hilfe}>
-            <Text>Hilfe anzeigen</Text>
-          </Pressable>
-          <View style={styles.ul}>
-            {current.options.map((label, value) => (
-              <View key={label} style={styles[getClassName(value)]}>
-                <Pressable
-                  onPress={handleAnswer(value)}
-                  style={[
-                    styles.label,
-                    selected === value ? styles.checked : null,
-                  ]}
+        <View style={styles.container}>
+          <View style={styles.wrapper}>
+            <Text style={styles.h3}>{current.question}</Text>
+            {cleanPic && <Image style={styles.picture} source={cleanPic} />}
+            <View style={styles.ul}>
+              {current.options.map((label, value) => (
+                <View
+                  key={label}
+                  style={[styles.li, styles[getClassName(value)]]}
                 >
-                  <Text>{label}</Text>
-                </Pressable>
-              </View>
-            ))}
+                  <Pressable onPress={handleAnswer(value)}>
+                    <Text style={[styles.label, styles[getClassName(value)]]}>
+                      {label}
+                    </Text>
+                  </Pressable>
+                </View>
+              ))}
+            </View>
+          </View>
+          <View style={styles.controls}>
+            <Pressable
+              onPress={onGoto(-1)}
+              style={[styles.control, styles.prev]}
+            >
+              <Text style={[styles.button]}>Prev</Text>
+            </Pressable>
+
+            <Pressable onPress={onGoto(1)} style={[styles.control]}>
+              <Text style={[styles.button]}>Next</Text>
+            </Pressable>
           </View>
         </View>
-        <View style={styles.controls}>
-          <Pressable style={styles.prev} onPress={onGoto(-1)}>
-            <Text>Prev</Text>
-          </Pressable>
-
-          <Pressable onPress={onGoto(1)}>
-            <Text>Next</Text>
-          </Pressable>
-        </View>
-      </View>
-    </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
