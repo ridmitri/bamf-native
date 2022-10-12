@@ -18,17 +18,6 @@ const h3 = {
   color: textColor,
 };
 
-const subheader = {
-  marginBottom: 0.5 * fontSize,
-  fontSize: fontSize * 1.5,
-  color: "#fff",
-};
-
-const picture = {
-  marginTop: spacingStack * 2,
-  width: "100%",
-};
-
 const ul = {
   marginBottom: spacingStack,
 };
@@ -84,7 +73,7 @@ const styleSheet = StyleSheet.create({
     shadowOffset: { width: -2, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
-    marginBottom: 20
+    marginBottom: 20,
   },
   header: {
     height: 75,
@@ -93,8 +82,14 @@ const styleSheet = StyleSheet.create({
     alignItems: "center",
   },
   h3,
-  subheader,
-  picture,
+  subheader: {
+    marginBottom: 0.5 * fontSize,
+    fontSize: fontSize * 1.5,
+    color: "#fff",
+  },
+  picture: {
+    width: "auto",
+  },
   ul,
   li,
   label,

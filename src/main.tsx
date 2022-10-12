@@ -7,7 +7,8 @@ import {
   ScrollView,
   SafeAreaView,
 } from "react-native";
-import cn from "classnames";
+import { Picker } from "@react-native-picker/picker";
+
 import { roundRobin } from "./utils/roundRobin";
 import {
   readProgress,
@@ -68,6 +69,7 @@ function PostMain(props) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [selected, setSelected] = useState<number | null>(initialSelected);
   const [progress, setProgress] = useState<StorageItem[]>(initialProgress);
+  const [pickerVisible, setPickerVisible] = useState(false);
 
   const current = data[currentIndex];
 
@@ -124,23 +126,36 @@ function PostMain(props) {
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView style={styles.layout}>
         <View style={styles.header}>
-          <Text style={styles.subheader}>Frage {currentIndex + 1}/310</Text>
-          {/* <select
-            onChange={(e) => onGoto(0, Number(e.target.value))()}
-            value={currentIndex}
+          <Text
+            style={styles.subheader}
+            onPress={() => setPickerVisible(!pickerVisible)}
           >
-            {data.map((item, index) => (
-              <option key={item.id} value={index}>
-                {index + 1}
-              </option>
-            ))}
-          </select> */}
+            Frage {currentIndex + 1}/310
+          </Text>
           <Text style={styles.subheader}>Pontos {score.size}</Text>
         </View>
+        {pickerVisible && (
+          <Picker
+            onValueChange={(value) => {
+              onGoto(0, value)();
+              setPickerVisible(false)
+            }}
+            selectedValue={currentIndex}
+          >
+            {data.map((item, index) => (
+              <Picker.Item
+                color="white"
+                key={item.id}
+                value={index}
+                label={String(index + 1)}
+              />
+            ))}
+          </Picker>
+        )}
         <View style={styles.container}>
           <View style={styles.wrapper}>
             <Text style={styles.h3}>{current.question}</Text>
-            {cleanPic && <Image style={styles.picture} source={cleanPic} />}
+            {cleanPic && <Image style={styles.picture} resizeMode="contain" source={cleanPic} />}
             <View style={styles.ul}>
               {current.options.map((label, value) => (
                 <View
