@@ -10,6 +10,7 @@ import {
 import { FontAwesome } from "@expo/vector-icons";
 import Header from "./Header";
 import { roundRobin } from "./utils/roundRobin";
+import shuffle from "./utils/shuffle";
 import {
   writeProgress,
   writeStep,
@@ -17,7 +18,7 @@ import {
   writeFavorites,
   Favorite,
 } from "./utils/storage";
-import data from "./data.json";
+import fullData from "./data.json";
 import { getPicture } from "./images/cleanpics";
 import styles, { theme } from "./styles";
 
@@ -27,7 +28,8 @@ function Quiz(props) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [selected, setSelected] = useState<number | null>(initialSelected);
   const [progress, setProgress] = useState<StorageItem[]>(initialProgress);
-  const [favorites, setFavorites] = useState<Favorite[]>(initialProgress);
+  const [favorites, setFavorites] = useState<Favorite[]>(initialFavorites);
+  const [data, setData] = useState(fullData);
 
   const current = data[currentIndex];
 
@@ -84,9 +86,46 @@ function Quiz(props) {
 
   const isFavorite = favorites.find((item) => item.id === current.id);
 
+  const handleDataMode = (mode) => () => {
+    let nextData = fullData;
+    if (mode === "wrong") {
+      const list = progress
+        .filter((answer) => answer.correct !== answer.value)
+        .map((item) => item.id);
+      nextData = shuffle(
+        fullData.filter((item) => list.includes(item.id)),
+        list.length
+      );
+    } else if (mode === "favorites") {
+      const list = favorites.map((item) => item.id);
+      nextData = fullData.filter((item) => {
+        return list.includes(item.id);
+      });
+    } else if (mode === "examination") {
+      nextData = shuffle(fullData, 30);
+    }
+    setCurrentIndex(0);
+    setData(nextData);
+  };
+
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView style={styles.layout}>
+        <View style={styles.modeSwitch}>
+          <Pressable onPress={handleDataMode("full")}>
+            <Text style={styles.modeButton}>Full list</Text>
+          </Pressable>
+          <Pressable onPress={handleDataMode("wrong")}>
+            <Text style={styles.modeButton}>Wrong answers</Text>
+          </Pressable>
+          <Pressable onPress={handleDataMode("favorites")}>
+            <Text style={styles.modeButton}>Favorites</Text>
+          </Pressable>
+          <Pressable onPress={handleDataMode("examination")}>
+            <Text style={styles.modeButton}>Examination</Text>
+          </Pressable>
+        </View>
+
         <Header
           currentIndex={currentIndex}
           handlePicker={onGoto}

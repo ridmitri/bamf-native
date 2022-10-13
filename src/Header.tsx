@@ -21,7 +21,7 @@ export default function Header(props) {
           style={styles.subheader}
           onPress={() => setPickerVisible(!pickerVisible)}
         >
-          Frage {currentIndex + 1}/310
+          Frage {currentIndex + 1}/{data.length}
         </Text>
         <Text style={styles.subheader}>Pontos {score.size}</Text>
       </View>

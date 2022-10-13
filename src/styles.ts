@@ -74,6 +74,7 @@ const styleSheet = StyleSheet.create({
   },
   question: {
     fontSize: fontSize * 1.2,
+    lineHeight: fontSize * 1.5,
     color: textColor,
     flex: 1,
   },
@@ -81,7 +82,8 @@ const styleSheet = StyleSheet.create({
     width: spacingStack * 3,
     height: spacingStack * 3,
     alignItems: "flex-end",
-    justifyContent: "flex-start",
+    justifyContent: "flex-end",
+    alignSelf: "flex-end",
   },
   subheader: {
     marginBottom: 0.5 * fontSize,
@@ -135,6 +137,14 @@ const styleSheet = StyleSheet.create({
     fontSize: fontSize * 1.2,
     color: "white",
     fontWeight: "600",
+  },
+  modeSwitch: {
+    flexDirection: "row",
+    paddingTop: spacingStack,
+    justifyContent: "space-between",
+  },
+  modeButton: {
+    color: "white",
   },
 });
 
