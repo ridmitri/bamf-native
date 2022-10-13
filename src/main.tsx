@@ -8,6 +8,7 @@ import {
   SafeAreaView,
 } from "react-native";
 import { Picker } from "@react-native-picker/picker";
+import { Swipeable } from "react-native-gesture-handler";
 
 import { roundRobin } from "./utils/roundRobin";
 import {
@@ -138,7 +139,7 @@ function PostMain(props) {
           <Picker
             onValueChange={(value) => {
               onGoto(0, value)();
-              setPickerVisible(false)
+              setPickerVisible(false);
             }}
             selectedValue={currentIndex}
           >
@@ -152,37 +153,39 @@ function PostMain(props) {
             ))}
           </Picker>
         )}
-        <View style={styles.container}>
-          <View style={styles.wrapper}>
-            <Text style={styles.h3}>{current.question}</Text>
-            {cleanPic && <Image style={styles.picture} resizeMode="contain" source={cleanPic} />}
-            <View style={styles.ul}>
-              {current.options.map((label, value) => (
-                <View
-                  key={label}
-                  style={[styles.li, styles[getClassName(value)]]}
-                >
-                  <Pressable onPress={handleAnswer(value)}>
-                    <Text style={[styles.label, styles[getClassName(value)]]}>
-                      {label}
-                    </Text>
-                  </Pressable>
-                </View>
-              ))}
+        <View style={[styles.container, styles.boxShadow]}>
+          <View style={styles.containerBg}>
+            <View style={styles.wrapper}>
+              <Text style={styles.h3}>{current.question}</Text>
+              {cleanPic && (
+                <Image
+                  style={styles.picture}
+                  resizeMode="contain"
+                  source={cleanPic}
+                />
+              )}
             </View>
           </View>
-          <View style={styles.controls}>
-            <Pressable
-              onPress={onGoto(-1)}
-              style={[styles.control, styles.prev]}
-            >
-              <Text style={[styles.button]}>Prev</Text>
-            </Pressable>
-
-            <Pressable onPress={onGoto(1)} style={[styles.control]}>
-              <Text style={[styles.button]}>Next</Text>
-            </Pressable>
-          </View>
+        </View>
+        <View style={styles.ul}>
+          {current.options.map((label, value) => (
+            <View key={label} style={[styles.li, styles.boxShadow, styles[getClassName(value)]]}>
+              <Pressable onPress={handleAnswer(value)}>
+                <Text style={[styles.label, styles[getClassName(value)]]}>
+                  {label}
+                </Text>
+              </Pressable>
+            </View>
+          ))}
+        </View>
+        <View style={[styles.controls, styles.boxShadow]}>
+          <Pressable onPress={onGoto(-1)} style={[styles.control, styles.prev]}>
+            <Text style={[styles.button]}>Prev</Text>
+          </Pressable>
+          <View style={[styles.controlDivider]} />
+          <Pressable onPress={onGoto(1)} style={[styles.control]}>
+            <Text style={[styles.button]}>Next</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
