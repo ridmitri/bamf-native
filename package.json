@@ -18,11 +18,11 @@
     "expo-linear-gradient": "^11.4.0",
     "expo-status-bar": "~1.4.0",
     "expo-storage": "^46.0.0",
+    "expo-updates": "~0.14.6",
     "react": "18.0.0",
     "react-native": "0.69.6",
-    "typescript": "^4.6.3",
     "react-native-gesture-handler": "~2.5.0",
-    "expo-updates": "~0.14.6"
+    "typescript": "^4.6.3"
   },
   "devDependencies": {
     "@babel/core": "^7.12.9"

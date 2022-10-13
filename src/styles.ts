@@ -12,10 +12,8 @@ const borderRadius = 4;
 const spacingStack = 10;
 const spacingInline = 20;
 
-const h3 = {
-  paddingTop: spacingStack * 2,
-  fontSize: fontSize * 1.2,
-  color: textColor,
+export const theme = {
+  primaryColor: "#4370e7",
 };
 
 const label = {
@@ -47,29 +45,44 @@ const layout = {
 const styleSheet = StyleSheet.create({
   hilfe,
   layout,
-  boxShadow: {
-    shadowColor: "#171717",
-    shadowOffset: { width: -2, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-  },
-  wrapper: {
-    paddingHorizontal: spacingInline,
-  },
-  containerBg: {
-    borderRadius,
-    backgroundColor,
-  },
-  container: {
-    marginBottom: 20,
-  },
   header: {
     height: 75,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
-  h3,
+  boxShadow: {
+    shadowColor: "#171717",
+    shadowOffset: { width: -2, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+  },
+  containerBg: {
+    borderRadius,
+    backgroundColor,
+  },
+  container: {
+    paddingVertical: spacingStack * 2,
+    marginBottom: 20,
+  },
+  wrapper: {
+    paddingHorizontal: spacingInline,
+  },
+  h3: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  question: {
+    fontSize: fontSize * 1.2,
+    color: textColor,
+    flex: 1,
+  },
+  favorite: {
+    width: spacingStack * 3,
+    height: spacingStack * 3,
+    alignItems: "flex-end",
+    justifyContent: "flex-start",
+  },
   subheader: {
     marginBottom: 0.5 * fontSize,
     fontSize: fontSize * 1.2,
@@ -77,6 +90,7 @@ const styleSheet = StyleSheet.create({
   },
   picture: {
     width: "auto",
+    marginTop: spacingStack,
   },
   ul: {
     marginBottom: spacingStack,
@@ -102,7 +116,6 @@ const styleSheet = StyleSheet.create({
     height: 60,
     marginBottom: spacingStack * 2,
     borderRadius,
-    // overflow: 'hidden'
   },
   control: {
     flex: 1,
