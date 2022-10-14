@@ -116,9 +116,9 @@ function Quiz(props) {
 
   return (
     <LinearGradient
-      start={{ x: -2, y: -2.5 }}
-      end={{ x: 2, y: 1.5 }}
-      locations={[0, 0.3, 0.7, 1]}
+      start={{ x: 0, y: -1 }}
+      end={{ x: 0, y: 1 }}
+      locations={[0, 0.5, 0.7, 1]}
       colors={["#ee7752", "#e73c7e", "#23a6d5", "#23d5ab"]}
       style={{
         flex: 1,
