@@ -1,11 +1,15 @@
 import { useState } from "react";
-import { View, Text } from "react-native";
+import { View, Text, Pressable } from "react-native";
 import { Picker } from "@react-native-picker/picker";
+import { useNavigation, DrawerActions, useRoute } from "@react-navigation/native";
+import { FontAwesome } from "@expo/vector-icons";
 
-import styles from "./styles";
+import styles from "../styles";
 
 export default function Header(props) {
   const { currentIndex, handlePicker, progress, data } = props;
+  const navigation = useNavigation();
+  const route = useRoute();
   const [pickerVisible, setPickerVisible] = useState(false);
 
   const score = new Set(
@@ -17,13 +21,19 @@ export default function Header(props) {
   return (
     <>
       <View style={styles.header}>
+        <Pressable
+          style={styles.navigation}
+          onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
+        >
+          <FontAwesome name={"navicon"} size={24} color={"white"} />
+        </Pressable>
+        <Text style={styles.subheader}>{route.name}</Text>
         <Text
           style={styles.subheader}
           onPress={() => setPickerVisible(!pickerVisible)}
         >
-          Frage {currentIndex + 1}/{data.length}
+          {currentIndex + 1}/{data.length} ({score.size})
         </Text>
-        <Text style={styles.subheader}>Pontos {score.size}</Text>
       </View>
       {pickerVisible && (
         <Picker

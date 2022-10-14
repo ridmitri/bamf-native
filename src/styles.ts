@@ -14,6 +14,7 @@ const spacingInline = 20;
 
 export const theme = {
   primaryColor: "#4370e7",
+  spacingStack: 10,
 };
 
 const label = {
@@ -36,21 +37,28 @@ const hilfe = {
   backgroundColor: "none",
 };
 
-const layout = {
-  paddingHorizontal: fontSize,
-  marginTop: StatusBar.currentHeight,
-  flex: 1,
-};
-
 const styleSheet = StyleSheet.create({
   hilfe,
-  layout,
+  layout: {
+    flex: 1,
+    paddingHorizontal: spacingStack * 2,
+  },
+  navigation: {
+  },
   header: {
-    height: 75,
+    paddingHorizontal: spacingStack * 2,
+    marginTop: StatusBar.currentHeight,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    height: 60,
   },
+  subheader: {
+    fontSize: fontSize,
+    fontWeight: "600",
+    color: "#fff",
+  },
+
   boxShadow: {
     shadowColor: "#171717",
     shadowOffset: { width: -2, height: 4 },
@@ -84,11 +92,6 @@ const styleSheet = StyleSheet.create({
     alignItems: "flex-end",
     justifyContent: "flex-end",
     alignSelf: "flex-end",
-  },
-  subheader: {
-    marginBottom: 0.5 * fontSize,
-    fontSize: fontSize * 1.2,
-    color: "#fff",
   },
   picture: {
     width: "auto",
@@ -137,14 +140,6 @@ const styleSheet = StyleSheet.create({
     fontSize: fontSize * 1.2,
     color: "white",
     fontWeight: "600",
-  },
-  modeSwitch: {
-    flexDirection: "row",
-    paddingTop: spacingStack,
-    justifyContent: "space-between",
-  },
-  modeButton: {
-    color: "white",
   },
 });
 

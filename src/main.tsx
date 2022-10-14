@@ -1,65 +1,32 @@
-import { useState, useEffect } from "react";
+import { StyleSheet } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import { FontAwesome } from "@expo/vector-icons";
+import { Pressable } from "react-native";
+import LearnScreen from "./components/LearnScreen";
+import MistakesScreen from "./components/MistakesScreen";
+import FavoritesScreen from "./components/FavoritesScreen";
+import ExaminationScreen from "./components/ExaminationScreen";
+import Header from "./components/Header";
+import useStorage from "./components/useStorage";
+import styles, { theme } from "./styles";
 
-import Quiz from "./Quiz";
-import {
-  readProgress,
-  readStep,
-  readFavorites,
-  Favorite,
-  StorageItem,
-} from "./utils/storage";
+const Drawer = createDrawerNavigator();
 
-function Main() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [progress, setProgress] = useState<StorageItem[]>([]);
-  const [favorites, setFavorites] = useState<Favorite[]>([]);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const preload = async () => {
-      try {
-        const storage = await Promise.allSettled([
-          readStep(),
-          readProgress(),
-          readFavorites(),
-        ]);
-        const [index, state, favorites] = storage;
-        if (
-          state.status === "fulfilled" &&
-          index.status === "fulfilled" &&
-          favorites.status === "fulfilled"
-        ) {
-          const lastAnswer = state.value.at(-1);
-          setSelected(
-            lastAnswer?.index === index.value ? lastAnswer?.value : null
-          );
-          setCurrentIndex(index.value);
-          setProgress(state.value);
-          setFavorites(favorites.value);
-        }
-
-        setLoaded(true);
-      } catch (e) {
-        setLoaded(true);
-      }
-    };
-
-    preload();
-  }, []);
-
-  if (loaded) {
-    return (
-      <Quiz
-        initialIndex={currentIndex}
-        initialSelected={selected}
-        initialProgress={progress}
-        initialFavorites={favorites}
-      />
-    );
-  }
-
-  return null;
+export default function Main() {
+  const storage = useStorage();
+  return (
+    <NavigationContainer>
+      <Drawer.Navigator
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        <Drawer.Screen name="Learn" component={LearnScreen} />
+        <Drawer.Screen name="Mistakes" component={MistakesScreen} />
+        <Drawer.Screen name="Favorites" component={FavoritesScreen} />
+        <Drawer.Screen name="Examination" component={ExaminationScreen} />
+      </Drawer.Navigator>
+    </NavigationContainer>
+  );
 }
-
-export default Main;
