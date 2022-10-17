@@ -86,6 +86,7 @@ const FAVORITES_KEY = "bamf.v1.favorites";
 
 export type Favorite = {
   id: string;
+  createdAt: string;
 };
 
 export const readFavorites = async () => {

@@ -9,9 +9,13 @@ import {
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import {
+  useNavigation,
+  DrawerActions,
+  useRoute,
+} from "@react-navigation/native";
 import Header from "./Header";
 import { roundRobin } from "../utils/roundRobin";
-import shuffle from "../utils/shuffle";
 import {
   writeProgress,
   writeStep,
@@ -19,9 +23,13 @@ import {
   writeFavorites,
   Favorite,
 } from "../utils/storage";
-import fullData from "../data.json";
 import { getPicture } from "../images/cleanpics";
 import styles, { theme } from "../styles";
+import { GESPEICHERTE, LERNEN, PRUEFUNG } from "../constants";
+
+const isFavoritesScreen = (name) => name === GESPEICHERTE;
+const isLearnScreen = (name) => name === LERNEN;
+const isExaminationScreen = (name) => name === PRUEFUNG;
 
 function Quiz(props) {
   const {
@@ -29,14 +37,14 @@ function Quiz(props) {
     initialSelected,
     initialProgress,
     initialFavorites,
-    mode,
+    data,
   } = props;
+
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [selected, setSelected] = useState<number | null>(initialSelected);
   const [progress, setProgress] = useState<StorageItem[]>(initialProgress);
   const [favorites, setFavorites] = useState<Favorite[]>(initialFavorites);
-  const [data, setData] = useState(fullData);
-
+  const { name: screen } = useRoute();
   const current = data[currentIndex];
 
   const handleAnswer = (value: number) => () => {
@@ -51,11 +59,13 @@ function Quiz(props) {
     };
 
     setProgress([...progress, answer]);
-    writeProgress([...progress, answer]);
+    if (isLearnScreen(screen)) {
+      writeProgress([...progress, answer]);
+    }
   };
 
   const getClassName = (value: number) => {
-    if (selected !== value) {
+    if (selected !== value || selected === null) {
       return "unselected";
     }
     return selected === current.correct ? "correct" : "wrong";
@@ -71,19 +81,23 @@ function Quiz(props) {
 
       setSelected(lastAnswer?.value ?? null);
       setCurrentIndex(nextIndex);
-      writeStep(nextIndex);
+
+      if (isLearnScreen(screen)) {
+        writeStep(nextIndex);
+      }
     },
     [currentIndex, progress]
   );
-
-  const cleanPic = getPicture(current.id);
 
   const handleFavorite = (isFavorite) => () => {
     let nextFavorites = [];
     if (isFavorite) {
       nextFavorites = [...favorites.filter((item) => item.id !== current.id)];
     } else {
-      nextFavorites = [...favorites, { id: current.id }];
+      nextFavorites = [
+        ...favorites,
+        { id: current.id, createdAt: new Date(Date.now()).toISOString() },
+      ];
     }
 
     setFavorites(nextFavorites);
@@ -91,28 +105,10 @@ function Quiz(props) {
   };
 
   const isFavorite = favorites.find((item) => item.id === current.id);
+  const cleanPic = getPicture(current.id);
 
-  const handleDataMode = () => {
-    let nextData = fullData;
-    if (mode === "mistakes") {
-      const list = progress
-        .filter((answer) => answer.correct !== answer.value)
-        .map((item) => item.id);
-      nextData = shuffle(
-        fullData.filter((item) => list.includes(item.id)),
-        list.length
-      );
-    } else if (mode === "favorites") {
-      const list = favorites.map((item) => item.id);
-      nextData = fullData.filter((item) => {
-        return list.includes(item.id);
-      });
-    } else if (mode === "examination") {
-      nextData = shuffle(fullData, 30);
-    }
-    setCurrentIndex(0);
-    setData(nextData);
-  };
+  console.log("progress", progress);
+  console.log("favorites", favorites, isFavorite);
 
   return (
     <LinearGradient
@@ -132,9 +128,7 @@ function Quiz(props) {
           data={data}
         />
         <ScrollView style={styles.layout}>
-          <View
-            style={[styles.container, styles.boxShadow, styles.containerBg]}
-          >
+          <View style={[styles.container, styles.containerBg]}>
             <View style={styles.wrapper}>
               <View style={styles.h3}>
                 <Text style={styles.question}>{current.question}</Text>
@@ -163,11 +157,7 @@ function Quiz(props) {
             {current.options.map((label, value) => (
               <Pressable
                 key={label}
-                style={[
-                  styles.li,
-                  styles.boxShadow,
-                  styles[getClassName(value)],
-                ]}
+                style={[styles.li, styles[getClassName(value)]]}
                 onPress={handleAnswer(value)}
               >
                 <Text style={[styles.label, styles[getClassName(value)]]}>
@@ -177,16 +167,16 @@ function Quiz(props) {
             ))}
           </View>
 
-          <View style={[styles.controls, styles.boxShadow]}>
+          <View style={[styles.controls]}>
             <Pressable
               onPress={onGoto(-1)}
               style={[styles.control, styles.prev]}
             >
-              <Text style={[styles.button]}>Prev</Text>
+              <Text style={[styles.button]}>Zurück</Text>
             </Pressable>
             <View style={[styles.controlDivider]} />
             <Pressable onPress={onGoto(1)} style={[styles.control]}>
-              <Text style={[styles.button]}>Next</Text>
+              <Text style={[styles.button]}>Weiter</Text>
             </Pressable>
           </View>
         </ScrollView>

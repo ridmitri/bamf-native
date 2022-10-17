@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { Picker } from "@react-native-picker/picker";
-import { useNavigation, DrawerActions, useRoute } from "@react-navigation/native";
+import {
+  useNavigation,
+  DrawerActions,
+  useRoute,
+} from "@react-navigation/native";
 import { FontAwesome } from "@expo/vector-icons";
+
+import { PRUEFUNG } from "../constants";
 
 import styles from "../styles";
 
@@ -32,7 +38,8 @@ export default function Header(props) {
           style={styles.subheader}
           onPress={() => setPickerVisible(!pickerVisible)}
         >
-          {currentIndex + 1}/{data.length} ({score.size})
+          {currentIndex + 1}/{data.length}
+          {route.name !== PRUEFUNG && `(${score.size})`}
         </Text>
       </View>
       {pickerVisible && (
