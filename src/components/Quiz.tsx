@@ -71,9 +71,10 @@ function Quiz(props) {
     (goto: number, selectedIndex?: number) => () => {
       const index = selectedIndex ?? currentIndex;
       const nextIndex = roundRobin(index + goto, data.length);
+
       const lastAnswer = [...progress]
         .reverse()
-        .find((answer) => answer.index === nextIndex);
+        .find((answer) => answer.id === data[nextIndex].id);
 
       setSelected(lastAnswer?.value ?? null);
       setCurrentIndex(nextIndex);
