@@ -14,6 +14,9 @@ const spacingInline = 20;
 
 export const theme = {
   primaryColor: "#4370e7",
+  secondaryColor: "#23a6d5",
+  correctColor: "#23d5ab",
+  gradOrange: "#ee7752",
   spacingStack: 10,
 };
 
@@ -48,7 +51,9 @@ const styleSheet = StyleSheet.create({
     flex: 1,
     paddingHorizontal: spacingStack * 2,
   },
-  navigation: {},
+  navigation: {
+    opacity: 0.85
+  },
   header: {
     paddingHorizontal: spacingStack * 2,
     marginTop: StatusBar.currentHeight,
@@ -62,7 +67,12 @@ const styleSheet = StyleSheet.create({
     fontWeight: "600",
     color: "#fff",
   },
+  picker: {
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, .5)',
+    borderRadius: 2,
 
+  },
   boxShadow: {
     shadowColor: "#171717",
     shadowOffset: { width: -2, height: 4 },

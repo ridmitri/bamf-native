@@ -7,8 +7,7 @@ import {
   useRoute,
 } from "@react-navigation/native";
 import { FontAwesome } from "@expo/vector-icons";
-
-import { PRUEFUNG } from "../constants";
+import ProgressBar from "./ProgressBar";
 
 import styles from "../styles";
 
@@ -17,12 +16,6 @@ export default function Header(props) {
   const navigation = useNavigation();
   const route = useRoute();
   const [pickerVisible, setPickerVisible] = useState(false);
-
-  const score = new Set(
-    progress
-      ?.filter((answer) => answer.correct === answer.value)
-      ?.map((item) => item.id)
-  );
 
   const current = data[currentIndex];
 
@@ -38,7 +31,7 @@ export default function Header(props) {
         <Text style={styles.subheader}>{route.name}</Text>
         {current && (
           <Text
-            style={styles.subheader}
+            style={[styles.subheader, styles.picker]}
             onPress={() => {
               if (data.length > 1) {
                 setPickerVisible(!pickerVisible);
@@ -46,10 +39,10 @@ export default function Header(props) {
             }}
           >
             {currentIndex + 1}/{data.length}
-            {route.name !== PRUEFUNG && `(${score.size})`}
           </Text>
         )}
       </View>
+
       {current && data.length > 1 && pickerVisible && (
         <Picker
           onValueChange={(value) => {
@@ -68,6 +61,7 @@ export default function Header(props) {
           ))}
         </Picker>
       )}
+      {current && <ProgressBar progress={progress} data={data} />}
     </>
   );
 }

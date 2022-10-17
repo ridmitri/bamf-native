@@ -6,26 +6,42 @@ import initialData from "../data.json";
 import { Favorite, StorageItem } from "../utils/storage";
 import { roundRobin } from "../utils/roundRobin";
 
-export default function FavoritesScreen() {
-  const { favorites } = useStorage();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [progress, setProgress] = useState<StorageItem[]>([]);
-
+const getFavoritesData = (favorites) => {
   const sortedData = favorites.sort(
     (a: Favorite, b: Favorite) =>
-      new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
 
   const data = sortedData.map((item) =>
     initialData.find((dataItem) => dataItem.id === item.id)
   );
 
+  return data;
+};
+
+export default function FavoritesScreen() {
+  const { favorites } = useStorage();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [progress, setProgress] = useState<StorageItem[]>([]);
+
   useEffect(() => {
-    setCurrentIndex(roundRobin(currentIndex, favorites.length));
-    setSelected(null);
-    setProgress([]);
-  }, [favorites.length]);
+    const nextIndex = roundRobin(currentIndex, favorites.length);
+    setCurrentIndex(nextIndex);
+    const favoritesIds = favorites.map((item) => item.id);
+    const nextProgress = progress.filter((item) =>
+      favoritesIds.includes(item.id)
+    );
+
+    const nextData = getFavoritesData(favorites);
+    const current = nextData[nextIndex];
+    const nextSelected =
+      nextProgress.filter((item) => item.id === current.id).at(-1)?.value ||
+      null;
+
+    setSelected(nextSelected);
+    setProgress(nextProgress);
+  }, [favorites]);
 
   const props = {
     currentIndex,
@@ -35,5 +51,6 @@ export default function FavoritesScreen() {
     progress,
     setProgress,
   };
-  return <Quiz data={data} {...props} />;
+
+  return <Quiz data={getFavoritesData(favorites)} {...props} />;
 }
