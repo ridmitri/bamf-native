@@ -1,23 +1,46 @@
 import { useState } from "react";
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, Alert } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 import {
   useNavigation,
   DrawerActions,
   useRoute,
 } from "@react-navigation/native";
-import { FontAwesome } from "@expo/vector-icons";
+import { FontAwesome, EvilIcons, MaterialIcons } from "@expo/vector-icons";
 import ProgressBar from "./ProgressBar";
 
 import styles from "../styles";
+import { GESPEICHERTE } from "../constants";
+import useStorage from "./useStorage";
+
+const isFavoritesScreen = (name) => name === GESPEICHERTE;
 
 export default function Header(props) {
-  const { currentIndex, handlePicker, progress, data } = props;
+  const { currentIndex, handlePicker, progress, resetProgress, data } = props;
+  const {setFavorites} = useStorage()
   const navigation = useNavigation();
   const route = useRoute();
   const [pickerVisible, setPickerVisible] = useState(false);
 
   const current = data[currentIndex];
+
+  const createResetAlert = () =>
+    Alert.alert("Zurücksetzen?", "Ihr Progress wird geloscht", [
+      {
+        text: "Abbrechen",
+        style: "cancel",
+      },
+      { text: "Zurücksetzen", onPress: resetProgress },
+    ]);
+
+  const createDeleteAlert = () =>
+    Alert.alert("Gespeicherte loschen?", "Die Liste wird leer", [
+      {
+        text: "Abbrechen",
+        style: "cancel",
+      },
+      { text: "Loschen", onPress: () => setFavorites([]) },
+    ]);
 
   return (
     <>
@@ -31,7 +54,7 @@ export default function Header(props) {
         <Text style={styles.subheader}>{route.name}</Text>
         {current && (
           <Text
-            style={[styles.subheader, styles.picker]}
+            style={[styles.picker]}
             onPress={() => {
               if (data.length > 1) {
                 setPickerVisible(!pickerVisible);
@@ -40,6 +63,14 @@ export default function Header(props) {
           >
             {currentIndex + 1}/{data.length}
           </Text>
+        )}
+        <Pressable style={styles.undo} onPress={createResetAlert}>
+          <EvilIcons name="undo" size={30} color="white" />
+        </Pressable>
+        {isFavoritesScreen(route.name) && (
+          <Pressable style={styles.delete} onPress={createDeleteAlert}>
+            <MaterialIcons name="delete-outline" size={24} color="white" />
+          </Pressable>
         )}
       </View>
 

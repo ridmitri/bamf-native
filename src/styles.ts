@@ -52,7 +52,18 @@ const styleSheet = StyleSheet.create({
     paddingHorizontal: spacingStack * 2,
   },
   navigation: {
-    opacity: 0.85
+    opacity: 0.85,
+  },
+  undo: {
+    width: 40,
+    justifyContent: "center",
+    alignItems: "flex-end",
+  },
+  delete: {
+    width: 30,
+    justifyContent: "center",
+    alignItems: "flex-end",
+    opacity: 0.75
   },
   header: {
     paddingHorizontal: spacingStack * 2,
@@ -63,15 +74,19 @@ const styleSheet = StyleSheet.create({
     height: 60,
   },
   subheader: {
+    alignItems: "center",
+    flex: 1,
     fontSize: fontSize,
     fontWeight: "600",
     color: "#fff",
   },
   picker: {
+    fontSize: fontSize,
+    fontWeight: "600",
+    color: "#fff",
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, .5)',
+    borderColor: "rgba(255, 255, 255, .5)",
     borderRadius: 2,
-
   },
   boxShadow: {
     shadowColor: "#171717",

@@ -9,10 +9,8 @@ export default function Progress(props) {
     progress?.filter((item) => dataIds.includes(item.id)).map((item) => item.id)
   );
 
-  console.log('progress Favorites', progress)
-  console.log('done', done)
-  console.log('dataIds', dataIds)
   const doneCC = Math.round((done.size * 10000) / data.length) / 100;
+
   return (
     <View style={styles.container}>
       <View style={[styles.done, { width: `${doneCC}%` }]} />

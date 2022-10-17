@@ -40,7 +40,14 @@ export const StorageProvider = ({ children }: Props): JSX.Element => {
     initialFavorites,
     isLoaded,
   } = useLocalStorage();
-  const [favorites, setFavorites] = useState<Favorite[]>(initialFavorites);
+
+  const [favorites, setFavorites] = useState<Favorite[]>([]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      setFavorites(initialFavorites);
+    }
+  }, [isLoaded]);
 
   return (
     <StorageContext.Provider
@@ -95,6 +102,7 @@ function useLocalStorage() {
           setCurrentIndex(index.value);
           setProgress(state.value);
           setFavorites(favorites.value);
+          console.log("favorites.value", favorites.value);
         }
 
         setLoaded(true);

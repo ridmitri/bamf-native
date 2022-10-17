@@ -119,6 +119,11 @@ function Quiz(props) {
           currentIndex={currentIndex}
           handlePicker={onGoto}
           progress={progress}
+          resetProgress={() => {
+            setProgress([]);
+            setSelected(null);
+            setCurrentIndex(0);
+          }}
           data={data}
         />
         {current && (
