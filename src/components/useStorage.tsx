@@ -102,7 +102,6 @@ function useLocalStorage() {
           setCurrentIndex(index.value);
           setProgress(state.value);
           setFavorites(favorites.value);
-          console.log("favorites.value", favorites.value);
         }
 
         setLoaded(true);

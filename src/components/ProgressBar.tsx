@@ -13,8 +13,14 @@ export default function Progress(props) {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.done, { width: `${doneCC}%` }]} />
-      <View style={[styles.toBeDone]} />
+      {doneCC === 100 ? (
+        <View style={[styles.complete]} />
+      ) : (
+        <>
+          <View style={[styles.done, { width: `${doneCC}%` }]} />
+          <View style={[styles.toBeDone]} />
+        </>
+      )}
     </View>
   );
 }
@@ -35,5 +41,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.correctColor,
     opacity: 0.2,
+  },
+  complete: {
+    flex: 1,
+    backgroundColor: theme.gradOrange,
+    opacity: 1,
   },
 });

@@ -16,8 +16,6 @@ const getFavoritesData = (favorites) => {
     initialData.find((dataItem) => dataItem.id === item.id)
   );
 
-  console.log('favorites data', data, sortedData, favorites)
-
   return data;
 };
 

@@ -79,6 +79,7 @@ const styleSheet = StyleSheet.create({
     fontSize: fontSize,
     fontWeight: "600",
     color: "#fff",
+    textAlign: 'center'
   },
   picker: {
     fontSize: fontSize,
