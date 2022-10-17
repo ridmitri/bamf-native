@@ -1,25 +1,25 @@
-import { ActivityIndicator } from "react-native";
+import { useState, useMemo } from "react";
 
 import Quiz from "./Quiz";
-import useStorage from "./useStorage";
 import shuffle from "../utils/shuffle";
 import initialData from "../data.json";
+import { StorageItem } from "../utils/storage";
 
 export default function ExaminationScreen() {
-  const storage = useStorage();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [progress, setProgress] = useState<StorageItem[]>([]);
 
-  if (storage) {
-    const data = shuffle(initialData, 30);
-    return (
-      <Quiz
-        {...storage}
-        mode="examination"
-        data={data}
-        initialIndex={0}
-        initialSelected={null}
-        initialProgress={[]}
-      />
-    );
-  }
-  return <ActivityIndicator />;
+  const data = useMemo(() => shuffle(initialData, 30), [initialData]);
+
+  const props = {
+    currentIndex,
+    setCurrentIndex,
+    selected,
+    setSelected,
+    progress,
+    setProgress,
+  };
+
+  return <Quiz {...props} data={data} />;
 }

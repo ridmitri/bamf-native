@@ -24,6 +24,8 @@ export default function Header(props) {
       ?.map((item) => item.id)
   );
 
+  const current = data[currentIndex];
+
   return (
     <>
       <View style={styles.header}>
@@ -34,15 +36,21 @@ export default function Header(props) {
           <FontAwesome name={"navicon"} size={24} color={"white"} />
         </Pressable>
         <Text style={styles.subheader}>{route.name}</Text>
-        <Text
-          style={styles.subheader}
-          onPress={() => setPickerVisible(!pickerVisible)}
-        >
-          {currentIndex + 1}/{data.length}
-          {route.name !== PRUEFUNG && `(${score.size})`}
-        </Text>
+        {current && (
+          <Text
+            style={styles.subheader}
+            onPress={() => {
+              if (data.length > 1) {
+                setPickerVisible(!pickerVisible);
+              }
+            }}
+          >
+            {currentIndex + 1}/{data.length}
+            {route.name !== PRUEFUNG && `(${score.size})`}
+          </Text>
+        )}
       </View>
-      {pickerVisible && (
+      {current && data.length > 1 && pickerVisible && (
         <Picker
           onValueChange={(value) => {
             handlePicker(0, value)();

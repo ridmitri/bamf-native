@@ -1,37 +1,39 @@
-import { ActivityIndicator, Text } from "react-native";
+import { useState, useEffect } from "react";
+
 import useStorage from "./useStorage";
 import Quiz from "./Quiz";
 import initialData from "../data.json";
-import { Favorite } from "../utils/storage";
+import { Favorite, StorageItem } from "../utils/storage";
+import { roundRobin } from "../utils/roundRobin";
 
 export default function FavoritesScreen() {
-  const storage = useStorage();
+  const { favorites } = useStorage();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [progress, setProgress] = useState<StorageItem[]>([]);
 
-  if (storage) {
-    const { initialFavorites } = storage;
-    const favoritesIds = initialFavorites.map((item) => item.id);
+  const sortedData = favorites.sort(
+    (a: Favorite, b: Favorite) =>
+      new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+  );
 
-    if (favoritesIds.length) {
-      const sortedData = initialFavorites.sort(
-        (a: Favorite, b: Favorite) =>
-          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-      );
+  const data = sortedData.map((item) =>
+    initialData.find((dataItem) => dataItem.id === item.id)
+  );
 
-      const data = sortedData.map((item) =>
-        initialData.find((dataItem) => dataItem.id === item.id)
-      );
+  useEffect(() => {
+    setCurrentIndex(roundRobin(currentIndex, favorites.length));
+    setSelected(null);
+    setProgress([]);
+  }, [favorites.length]);
 
-      return (
-        <Quiz
-          {...storage}
-          data={data}
-          initialIndex={0}
-          initialSelected={null}
-          initialProgress={[]}
-        />
-      );
-    }
-    return <Text>No Data</Text>;
-  }
-  return <ActivityIndicator />;
+  const props = {
+    currentIndex,
+    setCurrentIndex,
+    selected,
+    setSelected,
+    progress,
+    setProgress,
+  };
+  return <Quiz data={data} {...props} />;
 }

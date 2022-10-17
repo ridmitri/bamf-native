@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useCallback } from "react";
 import {
   Image,
   Text,
@@ -9,12 +9,9 @@ import {
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import {
-  useNavigation,
-  DrawerActions,
-  useRoute,
-} from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
 import Header from "./Header";
+import useStorage from "./useStorage";
 import { roundRobin } from "../utils/roundRobin";
 import {
   writeProgress,
@@ -33,17 +30,16 @@ const isExaminationScreen = (name) => name === PRUEFUNG;
 
 function Quiz(props) {
   const {
-    initialIndex,
-    initialSelected,
-    initialProgress,
-    initialFavorites,
+    currentIndex,
+    setCurrentIndex,
+    selected,
+    setSelected,
+    progress,
+    setProgress,
     data,
   } = props;
 
-  const [currentIndex, setCurrentIndex] = useState(initialIndex);
-  const [selected, setSelected] = useState<number | null>(initialSelected);
-  const [progress, setProgress] = useState<StorageItem[]>(initialProgress);
-  const [favorites, setFavorites] = useState<Favorite[]>(initialFavorites);
+  const { favorites, setFavorites } = useStorage();
   const { name: screen } = useRoute();
   const current = data[currentIndex];
 
@@ -104,11 +100,8 @@ function Quiz(props) {
     writeFavorites(nextFavorites);
   };
 
-  const isFavorite = favorites.find((item) => item.id === current.id);
-  const cleanPic = getPicture(current.id);
-
-  console.log("progress", progress);
-  console.log("favorites", favorites, isFavorite);
+  const isFavorite = favorites.find((item) => item.id === current?.id);
+  const cleanPic = getPicture(current?.id);
 
   return (
     <LinearGradient
@@ -127,59 +120,72 @@ function Quiz(props) {
           progress={progress}
           data={data}
         />
-        <ScrollView style={styles.layout}>
-          <View style={[styles.container, styles.containerBg]}>
-            <View style={styles.wrapper}>
-              <View style={styles.h3}>
-                <Text style={styles.question}>{current.question}</Text>
-                <Pressable
-                  style={styles.favorite}
-                  onPress={handleFavorite(isFavorite)}
-                >
-                  <FontAwesome
-                    name={isFavorite ? "star" : "star-o"}
-                    size={24}
-                    color={theme.primaryColor}
+        {current && (
+          <ScrollView style={styles.layout}>
+            <View style={[styles.container, styles.containerBg]}>
+              <View style={styles.wrapper}>
+                <View style={styles.h3}>
+                  <Text style={styles.question}>{current.question}</Text>
+                  <Pressable
+                    style={styles.favorite}
+                    onPress={handleFavorite(isFavorite)}
+                  >
+                    <FontAwesome
+                      name={isFavorite ? "star" : "star-o"}
+                      size={24}
+                      color={theme.primaryColor}
+                    />
+                  </Pressable>
+                </View>
+                {cleanPic && (
+                  <Image
+                    style={styles.picture}
+                    resizeMode="contain"
+                    source={cleanPic}
                   />
+                )}
+              </View>
+            </View>
+
+            <View style={styles.ul}>
+              {current.options.map((label, value) => (
+                <Pressable
+                  key={label}
+                  style={[styles.li, styles[getClassName(value)]]}
+                  onPress={handleAnswer(value)}
+                >
+                  <Text style={[styles.label, styles[getClassName(value)]]}>
+                    {label}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+            {data.length > 1 && (
+              <View style={[styles.controls]}>
+                <Pressable
+                  onPress={onGoto(-1)}
+                  style={[styles.control, styles.prev]}
+                >
+                  <Text style={[styles.button]}>Zurück</Text>
+                </Pressable>
+                <View style={[styles.controlDivider]} />
+                <Pressable onPress={onGoto(1)} style={[styles.control]}>
+                  <Text style={[styles.button]}>Weiter</Text>
                 </Pressable>
               </View>
-              {cleanPic && (
-                <Image
-                  style={styles.picture}
-                  resizeMode="contain"
-                  source={cleanPic}
-                />
-              )}
+            )}
+          </ScrollView>
+        )}
+
+        {!current && (
+          <View style={[styles.layout]}>
+            <View style={[styles.ul, styles.container, styles.containerBg]}>
+              <View style={styles.wrapper}>
+                <Text>Die Liste ist leer</Text>
+              </View>
             </View>
           </View>
-
-          <View style={styles.ul}>
-            {current.options.map((label, value) => (
-              <Pressable
-                key={label}
-                style={[styles.li, styles[getClassName(value)]]}
-                onPress={handleAnswer(value)}
-              >
-                <Text style={[styles.label, styles[getClassName(value)]]}>
-                  {label}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-
-          <View style={[styles.controls]}>
-            <Pressable
-              onPress={onGoto(-1)}
-              style={[styles.control, styles.prev]}
-            >
-              <Text style={[styles.button]}>Zurück</Text>
-            </Pressable>
-            <View style={[styles.controlDivider]} />
-            <Pressable onPress={onGoto(1)} style={[styles.control]}>
-              <Text style={[styles.button]}>Weiter</Text>
-            </Pressable>
-          </View>
-        </ScrollView>
+        )}
       </SafeAreaView>
     </LinearGradient>
   );

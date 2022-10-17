@@ -1,14 +1,24 @@
-import { ActivityIndicator } from "react-native";
-
+import { useState } from "react";
 import Quiz from "./Quiz";
 import useStorage from "./useStorage";
+import { StorageItem } from "../utils/storage";
+
 import data from "../data.json";
 
 export default function LearnScreen() {
-  const storage = useStorage();
+  const { learnIndex, learnSelected, learnProgress } = useStorage();
+  const [currentIndex, setCurrentIndex] = useState(learnIndex);
+  const [selected, setSelected] = useState<number | null>(learnSelected);
+  const [progress, setProgress] = useState<StorageItem[]>(learnProgress);
 
-  if (storage) {
-    return <Quiz {...storage} data={data} />;
-  }
-  return <ActivityIndicator />;
+  const props = {
+    currentIndex,
+    setCurrentIndex,
+    selected,
+    setSelected,
+    progress,
+    setProgress,
+  };
+
+  return <Quiz {...props} data={data} />;
 }

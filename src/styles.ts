@@ -39,12 +39,16 @@ const hilfe = {
 
 const styleSheet = StyleSheet.create({
   hilfe,
+  fullSCreen: {
+    flex: 1,
+    justifyContent: "center",
+    flexDirection: "row",
+  },
   layout: {
     flex: 1,
     paddingHorizontal: spacingStack * 2,
   },
-  navigation: {
-  },
+  navigation: {},
   header: {
     paddingHorizontal: spacingStack * 2,
     marginTop: StatusBar.currentHeight,
@@ -102,10 +106,7 @@ const styleSheet = StyleSheet.create({
   },
   li: {
     padding: spacingInline,
-    // paddingHorizontal: 0.4 * fontSize,
     lineHeight: 1.2 * fontSize,
-    // borderWidth: 2,
-    // borderColor: primaryColor,
     borderRadius,
     backgroundColor,
     marginBottom: fontSize,
