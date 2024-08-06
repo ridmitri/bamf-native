@@ -6,8 +6,8 @@ import {
   readFavorites,
   Favorite,
   StorageItem,
-} from "../utils/storage";
-import styles, { theme } from "../styles";
+} from "@/utils/storage";
+import styles, { theme } from "@/constants/styles";
 
 const INITIAL_STORAGE = {
   learnIndex: 0,

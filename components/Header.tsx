@@ -9,15 +9,15 @@ import {
 import { FontAwesome, EvilIcons, MaterialIcons } from "@expo/vector-icons";
 import ProgressBar from "./ProgressBar";
 
-import styles from "../styles";
-import { GESPEICHERTE } from "../constants";
-import useStorage from "./useStorage";
+import styles from "@/constants/styles";
+import { GESPEICHERTE } from "@/constants";
+import useStorage from "@/hooks/useStorage";
 
-const isFavoritesScreen = (name) => name === GESPEICHERTE;
+const isFavoritesScreen = (name: string) => name === GESPEICHERTE;
 
 export default function Header(props) {
   const { currentIndex, handlePicker, progress, resetProgress, data } = props;
-  const {setFavorites} = useStorage()
+  const { setFavorites } = useStorage();
   const navigation = useNavigation();
   const route = useRoute();
   const [pickerVisible, setPickerVisible] = useState(false);

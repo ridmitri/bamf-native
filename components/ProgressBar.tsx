@@ -1,5 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import { theme } from "../styles";
+import { theme } from "@/constants/styles";
 
 export default function Progress(props) {
   const { data, progress } = props;

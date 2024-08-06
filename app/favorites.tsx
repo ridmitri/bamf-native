@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 
-import useStorage from "./useStorage";
-import Quiz from "./Quiz";
-import initialData from "../data.json";
-import { Favorite, StorageItem } from "../utils/storage";
-import { roundRobin } from "../utils/roundRobin";
+import useStorage from "@/hooks/useStorage";
+import Quiz from "@/components/Quiz";
+import initialData from "@/data.json";
+import { Favorite, StorageItem } from "@/utils/storage";
+import { roundRobin } from "@/utils/roundRobin";
 
 const getFavoritesData = (favorites) => {
   const sortedData = favorites.sort(

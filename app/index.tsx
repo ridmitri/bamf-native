@@ -1,34 +1,24 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import Quiz from "@/components/Quiz";
+import useStorage from "@/hooks/useStorage";
+import { StorageItem } from "@/utils/storage";
 
-export default function Page() {
-  return (
-    <View style={styles.container}>
-      <View style={styles.main}>
-        <Text style={styles.title}>Hello World</Text>
-        <Text style={styles.subtitle}>This is the first page of your app.</Text>
-      </View>
-    </View>
-  );
+import data from "@/data.json";
+
+export default function LearnScreen() {
+  const { learnIndex, learnSelected, learnProgress } = useStorage();
+  const [currentIndex, setCurrentIndex] = useState(learnIndex);
+  const [selected, setSelected] = useState<number | null>(learnSelected);
+  const [progress, setProgress] = useState<StorageItem[]>(learnProgress);
+
+  const props = {
+    currentIndex,
+    setCurrentIndex,
+    selected,
+    setSelected,
+    progress,
+    setProgress,
+  };
+
+  return <Quiz {...props} data={data} />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    padding: 24,
-  },
-  main: {
-    flex: 1,
-    justifyContent: "center",
-    maxWidth: 960,
-    marginHorizontal: "auto",
-  },
-  title: {
-    fontSize: 64,
-    fontWeight: "bold",
-  },
-  subtitle: {
-    fontSize: 36,
-    color: "#38434D",
-  },
-});

@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect } from "react";
 
-import Quiz from "./Quiz";
-import shuffle from "../utils/shuffle";
-import initialData from "../data.json";
-import { StorageItem } from "../utils/storage";
+import Quiz from "@/components//Quiz";
+import shuffle from "@/utils/shuffle";
+import initialData from "@/data.json";
+import { StorageItem } from "@/utils/storage";
 
 export default function ExaminationScreen() {
   const [currentIndex, setCurrentIndex] = useState(0);

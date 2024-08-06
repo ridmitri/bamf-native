@@ -11,18 +11,18 @@ import { FontAwesome } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRoute } from "@react-navigation/native";
 import Header from "./Header";
-import useStorage from "./useStorage";
-import { roundRobin } from "../utils/roundRobin";
+import useStorage from "@/hooks/useStorage";
+import { roundRobin } from "@/utils/roundRobin";
 import {
   writeProgress,
   writeStep,
   StorageItem,
   writeFavorites,
   Favorite,
-} from "../utils/storage";
-import { getPicture } from "../images/cleanpics";
-import styles, { theme } from "../styles";
-import { GESPEICHERTE, LERNEN, PRUEFUNG } from "../constants";
+} from "@/utils/storage";
+import { getPicture } from "@/assets/images/cleanpics";
+import styles, { theme } from "@/constants//styles";
+import { GESPEICHERTE, LERNEN, PRUEFUNG } from "@/constants";
 
 const isFavoritesScreen = (name) => name === GESPEICHERTE;
 const isLearnScreen = (name) => name === LERNEN;
