@@ -12,7 +12,8 @@ import ProgressBar from "./ProgressBar";
 import styles from "@/constants/styles";
 import { GESPEICHERTE } from "@/constants";
 import useStorage from "@/hooks/useStorage";
-
+import { useDrawerStatus } from "@react-navigation/drawer";
+import { routes } from "@/constants";
 const isFavoritesScreen = (name: string) => name === GESPEICHERTE;
 
 export default function Header(props) {
@@ -20,6 +21,7 @@ export default function Header(props) {
   const { setFavorites } = useStorage();
   const navigation = useNavigation();
   const route = useRoute();
+  const drawerStatus = useDrawerStatus();
   const [pickerVisible, setPickerVisible] = useState(false);
 
   const current = data[currentIndex];
@@ -45,13 +47,15 @@ export default function Header(props) {
   return (
     <>
       <View style={styles.header}>
-        <Pressable
-          style={styles.navigation}
-          onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
-        >
-          <FontAwesome name={"navicon"} size={24} color={"white"} />
-        </Pressable>
-        <Text style={styles.subheader}>{route.name}</Text>
+        {drawerStatus === 'closed' && (
+          <Pressable
+            style={styles.navigation}
+            onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
+          >
+            <FontAwesome name={"navicon"} size={24} color={"white"} />
+          </Pressable>
+        )}
+        <Text style={styles.subheader}>{routes[route.name]}</Text>
         {current && (
           <Text
             style={[styles.picker]}

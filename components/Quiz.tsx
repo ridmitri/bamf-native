@@ -21,7 +21,7 @@ import {
   Favorite,
 } from "@/utils/storage";
 import { getPicture } from "@/assets/images/cleanpics";
-import styles, { theme } from "@/constants//styles";
+import styles, { theme } from "@/constants/styles";
 import { GESPEICHERTE, LERNEN, PRUEFUNG } from "@/constants";
 
 const isFavoritesScreen = (name) => name === GESPEICHERTE;

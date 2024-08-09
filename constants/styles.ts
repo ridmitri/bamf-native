@@ -2,6 +2,7 @@ import { StyleSheet, StatusBar } from "react-native";
 
 const backgroundColor = "#f3f3fb";
 const textColor = "#2b2b2b";
+const invertedTextColor = backgroundColor;
 const primaryColor = "#4370e7";
 const secondaryColor = "#23a6d5";
 const dimColor = "#8d9bc1";
@@ -12,25 +13,24 @@ const borderRadius = 4;
 const spacingStack = 10;
 const spacingInline = 20;
 
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = "#0a7ea4";
+const tintColorDark = "#fff";
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: "#11181C",
+    background: "#fff",
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: "#687076",
+    tabIconDefault: "#687076",
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: "#ECEDEE",
+    background: "#151718",
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    icon: "#9BA1A6",
+    tabIconDefault: "#9BA1A6",
     tabIconSelected: tintColorDark,
   },
 };
@@ -49,13 +49,13 @@ const label = {
 };
 
 const correct = {
-  color: correctColor,
-  borderColor: correctColor,
+  color: tintColorDark,
+  backgroundColor: correctColor,
 };
 
 const wrong = {
-  color: wrongColor,
-  borderColor: wrongColor,
+  backgroundColor: wrongColor,
+  color: tintColorDark,
 };
 
 const hilfe = {
@@ -76,6 +76,7 @@ const styleSheet = StyleSheet.create({
   },
   navigation: {
     opacity: 0.85,
+    
   },
   undo: {
     width: 40,
@@ -86,7 +87,7 @@ const styleSheet = StyleSheet.create({
     width: 30,
     justifyContent: "center",
     alignItems: "flex-end",
-    opacity: 0.75
+    opacity: 0.75,
   },
   header: {
     paddingHorizontal: spacingStack * 2,
@@ -102,7 +103,7 @@ const styleSheet = StyleSheet.create({
     fontSize: fontSize,
     fontWeight: "600",
     color: "#fff",
-    textAlign: 'center'
+    textAlign: "center",
   },
   picker: {
     fontSize: fontSize,
@@ -188,7 +189,12 @@ const styleSheet = StyleSheet.create({
   },
   button: {
     fontSize: fontSize * 1.2,
-    color: "white",
+    color: invertedTextColor,
+    fontWeight: "600",
+  },
+  drawerLabel: {
+    fontSize: fontSize * 1.2,
+    color: invertedTextColor,
     fontWeight: "600",
   },
 });
