@@ -157,15 +157,16 @@
   },
   {
     "id": "17415",
-    "checkId": "17415",
-    "question": "Meinungsfreiheit in Deutschland heißt, dass ich ...",
-    "options": [
-      "Passanten auf der Straße beschimpfen darf.",
-      "meine Meinung in Leserbriefen äußern kann.",
-      "Nazi-Symbole tragen darf.",
-      "meine Meinung sagen darf, solange ich der Regierung nicht widerspreche."
+    "checkId": null,
+    "question": "Meinungsfreiheit in Deutschland heißt zum Beispiel, dass ich",
+    "answers": [
+      "Passanten auf der Straße beschimpfen darf",
+      "meine Meinung im Internet äußern kann",
+      "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf",
+      "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche"
     ],
-    "correct": 1
+    "richtig": 1,
+    "number": 14
   },
   {
     "id": "17414",
@@ -657,15 +658,16 @@
   },
   {
     "id": "17275",
-    "checkId": "17275",
-    "question": "Welche Parteien wurden in Deutschland 2007 zur Partei „Die\nLinke“?",
-    "options": [
-      "CDU und SSW ",
-      "PDS und WASG",
-      "CSU und FDP",
-      "Bündnis 90/Die Grünen und SPD"
+    "checkId": null,
+    "question": "Vor wie vielen Jahren gab es erstmals eine jüdische Gemeinde auf dem Gebiet des heutigen Deutschlands?",
+    "answers": [
+      "vor etwa 300 Jahren",
+      "vor etwa 700 Jahren",
+      "vor etwa 1150 Jahren",
+      "vor etwa 1700 Jahren"
     ],
-    "correct": 1
+    "richtig": 3,
+    "number": 59
   },
   {
     "id": "17205",
@@ -736,15 +738,16 @@
   },
   {
     "id": "17219",
-    "checkId": "17219",
-    "question": "Wer schrieb den Text zur deutschen Nationalhymne?",
-    "options": [
-      "Friedrich von Schiller",
-      "Clemens Brentano",
-      "Johann Wolfgang von Goethe",
-      "Heinrich Hoffmann von Fallersleben"
+    "checkId": null,
+    "question": "Welche Städte haben die größten jüdischen Gemeinden in Deutschland?",
+    "answers": [
+      "Berlin und München",
+      "Hamburg und Essen",
+      "Nürnberg und Stuttgart",
+      "Worms und Speyer"
     ],
-    "correct": 3
+    "richtig": 0,
+    "number": 66
   },
   {
     "id": "17211",
@@ -1081,15 +1084,16 @@
   },
   {
     "id": "17586",
-    "checkId": "17586",
-    "question": "Was muss jeder deutsche Staatsbürger / jede deutsche Staatsbürgerin\nab dem 16. Lebensjahr besitzen?",
-    "options": [
-      "einen Reisepass",
-      "einen Personalausweis",
-      "einen Sozialversicherungsausweis",
-      "einen Führerschein"
+    "checkId": null,
+    "question": "Wie kann jemand, der den Holocaust leugnet, bestraft werden?",
+    "answers": [
+      "Kürzung sozialer Leistungen",
+      "bis zu 100 Sozialstunden",
+      "gar nicht, Holocaustleugnung ist erlaubt",
+      "mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe"
     ],
-    "correct": 1
+    "richtig": 3,
+    "number": 96
   },
   {
     "id": "17587",
@@ -1246,15 +1250,16 @@
   },
   {
     "id": "17602",
-    "checkId": "17602",
-    "question": "In Deutschland darf man wählen. Was bedeutet das?",
-    "options": [
-      "Alle deutschen Staatsangehörigen dürfen wählen, wenn sie das Mindestalter erreicht haben.",
-      "Nur verheiratete Personen dürfen wählen.",
-      "Nur Personen mit einem festen Arbeitsplatz dürfen wählen.",
-      "Alle Einwohner und Einwohnerinnen in Deutschland müssen wählen."
+    "checkId": null,
+    "question": "Welche Handlung mit Bezug auf den Staat Israel ist in Deutschland verboten?",
+    "answers": [
+      "die Politik Israels öffentlich kritisieren",
+      "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück",
+      "eine Diskussion über die Politik Israels",
+      "der öffentliche Aufruf zur Vernichtung Israels"
     ],
-    "correct": 0
+    "richtig": 3,
+    "number": 111
   },
   {
     "id": "17615",
@@ -1320,15 +1325,16 @@
   },
   {
     "id": "17600",
-    "checkId": "17600",
-    "question": "Was regelt das Wahlrecht in Deutschland ?",
-    "options": [
-      "Wer wählen darf, muss wählen.",
-      "Alle die wollen, können wählen.",
-      "Wer nicht wählt, verliert das Recht zu wählen.",
-      "Wer wählen darf, kann wählen."
+    "checkId": null,
+    "question": "Wer darf bei den rund 40 jüdischen Makkabi-Sportvereinen Mitglied werden?",
+    "answers": [
+      "nur Deutsche",
+      "nur Israelis",
+      "nur religiöse Menschen",
+      "alle Menschen"
     ],
-    "correct": 3
+    "richtig": 3,
+    "number": 118
   },
   {
     "id": "17601",
@@ -1667,15 +1673,16 @@
   },
   {
     "id": "17645",
-    "checkId": "17645",
-    "question": "Wer kann Gerichtsschöffe /Gerichtsschöffin in Deutschland\nwerden?",
-    "options": [
-      "alle in Deutschland geborenen Einwohner / Einwohnerinnen über 18 Jahre",
-      "alle deutschen Staatsangehörigen älter als 24 und jünger als 70 Jahre",
-      "alle Personen, die seit mindestens 5 Jahren in Deutschland leben",
-      "nur Personen mit einem abgeschlossenen Jurastudium"
+    "checkId": null,
+    "question": "Was ist ein Beispiel für antisemitisches Verhalten?",
+    "answers": [
+      "ein jüdisches Fest besuchen",
+      "die israelische Regierung kritisieren",
+      "den Holocaust leugnen",
+      "gegen Juden Fußball spielen"
     ],
-    "correct": 1
+    "richtig": 2,
+    "number": 149
   },
   {
     "id": "17642",
@@ -2018,10 +2025,11 @@
   },
   {
     "id": "17411",
-    "checkId": "17411",
-    "question": "Welche Parteien wurden 1946 zwangsweise zur SED vereint, der\nEinheitspartei der späteren DDR?",
-    "options": ["KPD und SPD", "SPD und CDU", "CDU und FDP", "KPD und CSU"],
-    "correct": 0
+    "checkId": null,
+    "question": "Wie heißt das jüdische Gebetshaus?",
+    "answers": ["Basilika", "Moschee", "Synagoge", "Kirche"],
+    "richtig": 2,
+    "number": 182
   },
   {
     "id": "17377",
@@ -2032,15 +2040,16 @@
   },
   {
     "id": "17444",
-    "checkId": "17444",
-    "question": "Was nannten die Menschen in Deutschland sehr lange „Die Stunde\nNull“?",
-    "options": [
-      "Damit wird die Zeit nach der Wende im Jahr 1989 bezeichnet.",
-      "Damit wurde der Beginn des Zweiten Weltkrieges bezeichnet.",
-      "Darunter verstand man das Ende des Zweiten Weltkrieges und den Beginn des Wiederaufbaus.",
-      "Damit ist die Stunde gemeint, in der die Uhr von der Sommerzeit auf die Winterzeit umgestellt wird."
+    "checkId": null,
+    "question": "Auf welcher rechtlichen Grundlage wurde der Staat Israel gegründet?",
+    "answers": [
+      "eine Resolution der Vereinten Nationen",
+      "ein Beschluss des Zionistenkongresses",
+      "ein Vorschlag der Bundesregierung",
+      "ein Vorschlag der UdSSR"
     ],
-    "correct": 2
+    "richtig": 0,
+    "number": 184
   },
   {
     "id": "17410",
@@ -2251,15 +2260,16 @@
   },
   {
     "id": "17499",
-    "checkId": "17499",
-    "question": "Was bedeutete im Jahr 1989 in Deutschland das Wort\n„Montagsdemonstration“?",
-    "options": [
-      "In der Bundesrepublik waren Demonstrationen nur am Montag erlaubt.",
-      "Montags waren Demonstrationen gegen das DDR-Regime.",
-      "Am ersten Montag im Monat trafen sich in der Bundesrepublik Deutschland Demonstranten.",
-      "Montags demonstrierte man in der DDR gegen den Westen."
+    "checkId": null,
+    "question": "Woran erinnern die sogenannten „Stolpersteine“ in Deutschland?",
+    "answers": [
+      "an berühmte deutsche Politikerinnen und Politiker",
+      "an die Opfer des Nationalsozialismus",
+      "an Verkehrstote",
+      "an bekannte jüdische Musiker"
     ],
-    "correct": 1
+    "richtig": 1,
+    "number": 206
   },
   {
     "id": "17501",
@@ -2527,10 +2537,11 @@
   },
   {
     "id": "17311",
-    "checkId": "17311",
-    "question": "Wo ist der Sitz des Europäischen Parlaments ?",
-    "options": ["London", "Paris", "Berlin", "Straßburg"],
-    "correct": 3
+    "checkId": null,
+    "question": "Wo ist ein Sitz des Europäischen Parlaments?",
+    "answers": ["London", "Paris", "Berlin", "Straßburg"],
+    "richtig": 3,
+    "number": 234
   },
   {
     "id": "17314",
@@ -3145,15 +3156,16 @@
   },
   {
     "id": "17566",
-    "checkId": "17566",
-    "question": "Bei welchem Amt muss man in Deutschland in der Regel seinen Hund anmelden?",
-    "options": [
-      "beim Finanzamt",
-      "beim Einwohnermeldeamt",
-      "bei der Kommune (Stadt oder Gemeinde)",
-      "beim Gesundheitsamt"
+    "checkId": null,
+    "question": "Woraus begründet sich Deutschlands besondere Verantwortung für Israel?",
+    "answers": [
+      "aus der Mitgliedschaft in der Europäischen Union (EU)",
+      "aus den nationalsozialistischen Verbrechen gegen Juden",
+      "aus dem Grundgesetz der Bundesrepublik Deutschland",
+      "aus der christlichen Tradition"
     ],
-    "correct": 2
+    "richtig": 1,
+    "number": 288
   },
   {
     "id": "17579",
