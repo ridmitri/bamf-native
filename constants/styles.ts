@@ -100,7 +100,7 @@ const styleSheet = StyleSheet.create({
   subheader: {
     alignItems: "center",
     flex: 1,
-    fontSize: fontSize,
+    fontSize: fontSize * 1.2,
     fontWeight: "600",
     color: "#fff",
     textAlign: "center",
