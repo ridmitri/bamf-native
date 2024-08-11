@@ -165,7 +165,7 @@
       "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf",
       "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche"
     ],
-    "richtig": 1,
+    "correct": 1,
     "number": 14
   },
   {
@@ -666,7 +666,7 @@
       "vor etwa 1150 Jahren",
       "vor etwa 1700 Jahren"
     ],
-    "richtig": 3,
+    "correct": 3,
     "number": 59
   },
   {
@@ -746,7 +746,7 @@
       "Nürnberg und Stuttgart",
       "Worms und Speyer"
     ],
-    "richtig": 0,
+    "correct": 0,
     "number": 66
   },
   {
@@ -1092,7 +1092,7 @@
       "gar nicht, Holocaustleugnung ist erlaubt",
       "mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe"
     ],
-    "richtig": 3,
+    "correct": 3,
     "number": 96
   },
   {
@@ -1258,7 +1258,7 @@
       "eine Diskussion über die Politik Israels",
       "der öffentliche Aufruf zur Vernichtung Israels"
     ],
-    "richtig": 3,
+    "correct": 3,
     "number": 111
   },
   {
@@ -1333,7 +1333,7 @@
       "nur religiöse Menschen",
       "alle Menschen"
     ],
-    "richtig": 3,
+    "correct": 3,
     "number": 118
   },
   {
@@ -1681,7 +1681,7 @@
       "den Holocaust leugnen",
       "gegen Juden Fußball spielen"
     ],
-    "richtig": 2,
+    "correct": 2,
     "number": 149
   },
   {
@@ -2028,7 +2028,7 @@
     "checkId": null,
     "question": "Wie heißt das jüdische Gebetshaus?",
     "options": ["Basilika", "Moschee", "Synagoge", "Kirche"],
-    "richtig": 2,
+    "correct": 2,
     "number": 182
   },
   {
@@ -2048,7 +2048,7 @@
       "ein Vorschlag der Bundesregierung",
       "ein Vorschlag der UdSSR"
     ],
-    "richtig": 0,
+    "correct": 0,
     "number": 184
   },
   {
@@ -2268,7 +2268,7 @@
       "an Verkehrstote",
       "an bekannte jüdische Musiker"
     ],
-    "richtig": 1,
+    "correct": 1,
     "number": 206
   },
   {
@@ -2540,7 +2540,7 @@
     "checkId": null,
     "question": "Wo ist ein Sitz des Europäischen Parlaments?",
     "options": ["London", "Paris", "Berlin", "Straßburg"],
-    "richtig": 3,
+    "correct": 3,
     "number": 234
   },
   {
@@ -3164,7 +3164,7 @@
       "aus dem Grundgesetz der Bundesrepublik Deutschland",
       "aus der christlichen Tradition"
     ],
-    "richtig": 1,
+    "correct": 1,
     "number": 288
   },
   {
