@@ -62,8 +62,7 @@ function Quiz(props) {
   const onGoto = useCallback(
     (goto: number, selectedIndex?: number) => () => {
       const index = selectedIndex ?? currentIndex;
-      const nextIndex = roundRobin(index + goto, data.length);
-
+      const nextIndex = selectedIndex ?? roundRobin(index + goto, data.length);
       const lastAnswer = [...progress]
         .reverse()
         .find((answer) => answer.id === data[nextIndex].id);
@@ -74,16 +73,7 @@ function Quiz(props) {
     [currentIndex, progress]
   );
 
-  const onGestureEvent = (event) => {
-    const { translationX } = event.nativeEvent;
-
-    if (translationX > 0) {
-      console.log("Swiped right");
-      onGoto(1);
-    } else {
-      onGoto(-1);
-    }
-  };
+  const onGestureEvent = (event) => {};
 
   const handleFavorite = (isFavorite) => () => {
     let nextFavorites = [];

@@ -23,7 +23,6 @@ export default function Header(props) {
   const route = useRoute();
   const drawerStatus = useDrawerStatus();
   const [pickerVisible, setPickerVisible] = useState(false);
-
   const current = data[currentIndex];
 
   const createResetAlert = () =>
@@ -87,7 +86,7 @@ export default function Header(props) {
       {current && data.length > 1 && pickerVisible && (
         <Picker
           onValueChange={(value) => {
-            handlePicker(0, value)();
+            handlePicker(0, Number(value))();
             setPickerVisible(false);
           }}
           selectedValue={currentIndex}
