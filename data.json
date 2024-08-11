@@ -159,7 +159,7 @@
     "id": "17415",
     "checkId": null,
     "question": "Meinungsfreiheit in Deutschland heißt zum Beispiel, dass ich",
-    "answers": [
+    "options": [
       "Passanten auf der Straße beschimpfen darf",
       "meine Meinung im Internet äußern kann",
       "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf",
@@ -660,7 +660,7 @@
     "id": "17275",
     "checkId": null,
     "question": "Vor wie vielen Jahren gab es erstmals eine jüdische Gemeinde auf dem Gebiet des heutigen Deutschlands?",
-    "answers": [
+    "options": [
       "vor etwa 300 Jahren",
       "vor etwa 700 Jahren",
       "vor etwa 1150 Jahren",
@@ -740,7 +740,7 @@
     "id": "17219",
     "checkId": null,
     "question": "Welche Städte haben die größten jüdischen Gemeinden in Deutschland?",
-    "answers": [
+    "options": [
       "Berlin und München",
       "Hamburg und Essen",
       "Nürnberg und Stuttgart",
@@ -1086,7 +1086,7 @@
     "id": "17586",
     "checkId": null,
     "question": "Wie kann jemand, der den Holocaust leugnet, bestraft werden?",
-    "answers": [
+    "options": [
       "Kürzung sozialer Leistungen",
       "bis zu 100 Sozialstunden",
       "gar nicht, Holocaustleugnung ist erlaubt",
@@ -1252,7 +1252,7 @@
     "id": "17602",
     "checkId": null,
     "question": "Welche Handlung mit Bezug auf den Staat Israel ist in Deutschland verboten?",
-    "answers": [
+    "options": [
       "die Politik Israels öffentlich kritisieren",
       "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück",
       "eine Diskussion über die Politik Israels",
@@ -1327,7 +1327,7 @@
     "id": "17600",
     "checkId": null,
     "question": "Wer darf bei den rund 40 jüdischen Makkabi-Sportvereinen Mitglied werden?",
-    "answers": [
+    "options": [
       "nur Deutsche",
       "nur Israelis",
       "nur religiöse Menschen",
@@ -1675,7 +1675,7 @@
     "id": "17645",
     "checkId": null,
     "question": "Was ist ein Beispiel für antisemitisches Verhalten?",
-    "answers": [
+    "options": [
       "ein jüdisches Fest besuchen",
       "die israelische Regierung kritisieren",
       "den Holocaust leugnen",
@@ -2027,7 +2027,7 @@
     "id": "17411",
     "checkId": null,
     "question": "Wie heißt das jüdische Gebetshaus?",
-    "answers": ["Basilika", "Moschee", "Synagoge", "Kirche"],
+    "options": ["Basilika", "Moschee", "Synagoge", "Kirche"],
     "richtig": 2,
     "number": 182
   },
@@ -2042,7 +2042,7 @@
     "id": "17444",
     "checkId": null,
     "question": "Auf welcher rechtlichen Grundlage wurde der Staat Israel gegründet?",
-    "answers": [
+    "options": [
       "eine Resolution der Vereinten Nationen",
       "ein Beschluss des Zionistenkongresses",
       "ein Vorschlag der Bundesregierung",
@@ -2262,7 +2262,7 @@
     "id": "17499",
     "checkId": null,
     "question": "Woran erinnern die sogenannten „Stolpersteine“ in Deutschland?",
-    "answers": [
+    "options": [
       "an berühmte deutsche Politikerinnen und Politiker",
       "an die Opfer des Nationalsozialismus",
       "an Verkehrstote",
@@ -2539,7 +2539,7 @@
     "id": "17311",
     "checkId": null,
     "question": "Wo ist ein Sitz des Europäischen Parlaments?",
-    "answers": ["London", "Paris", "Berlin", "Straßburg"],
+    "options": ["London", "Paris", "Berlin", "Straßburg"],
     "richtig": 3,
     "number": 234
   },
@@ -3158,7 +3158,7 @@
     "id": "17566",
     "checkId": null,
     "question": "Woraus begründet sich Deutschlands besondere Verantwortung für Israel?",
-    "answers": [
+    "options": [
       "aus der Mitgliedschaft in der Europäischen Union (EU)",
       "aus den nationalsozialistischen Verbrechen gegen Juden",
       "aus dem Grundgesetz der Bundesrepublik Deutschland",
