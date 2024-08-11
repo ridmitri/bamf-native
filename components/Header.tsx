@@ -14,7 +14,7 @@ import { GESPEICHERTE } from "@/constants";
 import useStorage from "@/hooks/useStorage";
 import { useDrawerStatus } from "@react-navigation/drawer";
 import { routes } from "@/constants";
-const isFavoritesScreen = (name: string) => name === GESPEICHERTE;
+const isFavoritesScreen = (name: string) => name === "favorites";
 
 export default function Header(props) {
   const { currentIndex, handlePicker, progress, resetProgress, data } = props;
@@ -27,13 +27,19 @@ export default function Header(props) {
   const current = data[currentIndex];
 
   const createResetAlert = () =>
-    Alert.alert("Zurücksetzen?", "Ihr Progress wird geloscht", [
-      {
-        text: "Abbrechen",
-        style: "cancel",
-      },
-      { text: "Zurücksetzen", onPress: resetProgress },
-    ]);
+    Alert.alert(
+      "Zurücksetzen?",
+      isFavoritesScreen(route.name)
+        ? "Ihr Fortschritt bei den Gespeicherten wird gelöscht"
+        : "Ihr Lernfortschritt wird gelöscht.",
+      [
+        {
+          text: "Abbrechen",
+          style: "cancel",
+        },
+        { text: "Zurücksetzen", onPress: resetProgress },
+      ]
+    );
 
   const createDeleteAlert = () =>
     Alert.alert("Gespeicherte loschen?", "Die Liste wird leer", [
@@ -47,7 +53,7 @@ export default function Header(props) {
   return (
     <>
       <View style={styles.header}>
-        {drawerStatus === 'closed' && (
+        {drawerStatus === "closed" && (
           <Pressable
             style={styles.navigation}
             onPress={() => navigation.dispatch(DrawerActions.openDrawer())}

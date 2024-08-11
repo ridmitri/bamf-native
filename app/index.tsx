@@ -19,11 +19,9 @@ export default function LearnScreen() {
     selected,
     setSelected,
     progress,
-    setProgress: (currentProgress, answer) => {
-      if (answer) {
-        writeProgress([...currentProgress, answer]);
-        setProgress([...currentProgress, answer]);
-      }
+    setProgress: (currentProgress) => {
+      writeProgress(currentProgress);
+      setProgress(currentProgress);
     },
   };
 

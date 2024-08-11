@@ -102,7 +102,7 @@ function Quiz(props) {
 
   const isFavorite = favorites.find((item) => item.id === current?.id);
   const cleanPic = getPicture(current?.id);
-  console.log("current", current);
+
   return (
     <LinearGradient
       start={{ x: 0, y: -1 }}
