@@ -1,15 +1,35 @@
-import { Storage } from "expo-storage";
+import Storage from "@react-native-async-storage/async-storage";
 
-const CHANGED_KEYS = [];
+const CHANGED_KEYS = [] as string[];
 
 CHANGED_KEYS.forEach((key) => {
-  Storage.removeItem({ key });
+  Storage.removeItem(key);
 });
 
-const adapter = {
-  getItem: (key: string) => Storage.getItem({ key }),
-  setItem: (key: string, value: unknown) => Storage.setItem({ key, value }),
+const logStorage = async () => {
+  const keys = await Storage.getAllKeys();
+  console.log("Storage.getAllKeys", keys);
+  keys.forEach(async (key) => {
+    const value = await Storage.getItem(key);
+    console.log(key, value);
+  });
 };
+
+logStorage();
+
+const adapter = {
+  getItem: async (key: string) => {
+    const item = await Storage.getItem(key);
+    console.log("Storage.getItem", key, item);
+    return item;
+  },
+  setItem: async (key: string, value: string) => {
+    const item = await Storage.setItem(key, value);
+    console.log("Storage.setItem", key, value);
+    return item;
+  },
+};
+
 export type StorageItem = {
   createdAt: string;
   value: number;
@@ -23,9 +43,10 @@ const PROGRESS_KEY = "bamf.v1.progress";
 export const readProgress = async () => {
   const defaultReturn = [] as StorageItem[];
   try {
-    const storage = await adapter.getItem(PROGRESS_KEY);
-    if (typeof storage === "string") {
-      return JSON.parse(storage) as StorageItem[];
+    const data = await adapter.getItem(PROGRESS_KEY);
+    if (typeof data === "string") {
+      const progress = JSON.parse(data) as StorageItem[];
+      return progress.filter(Boolean);
     }
   } catch (e) {
     return defaultReturn;

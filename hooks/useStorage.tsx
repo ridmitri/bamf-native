@@ -89,18 +89,18 @@ function useLocalStorage() {
           readProgress(),
           readFavorites(),
         ]);
-        const [index, state, favorites] = storage;
+        const [step, progress, favorites] = storage;
         if (
-          state.status === "fulfilled" &&
-          index.status === "fulfilled" &&
+          progress.status === "fulfilled" &&
+          step.status === "fulfilled" &&
           favorites.status === "fulfilled"
         ) {
-          const lastAnswer = state.value.at(-1);
+          const lastAnswer = progress.value.at(-1);
           setSelected(
-            lastAnswer?.index === index.value ? lastAnswer?.value : null
+            lastAnswer?.index === step.value ? lastAnswer?.value : null
           );
-          setCurrentIndex(index.value);
-          setProgress(state.value);
+          setCurrentIndex(step.value);
+          setProgress(progress.value);
           setFavorites(favorites.value);
         }
 

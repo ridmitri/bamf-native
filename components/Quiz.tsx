@@ -22,11 +22,6 @@ import {
 } from "@/utils/storage";
 import { getPicture } from "@/assets/images/cleanpics";
 import styles, { theme } from "@/constants/styles";
-import { GESPEICHERTE, LERNEN, PRUEFUNG } from "@/constants";
-
-const isFavoritesScreen = (name) => name === GESPEICHERTE;
-const isLearnScreen = (name) => name === LERNEN;
-const isExaminationScreen = (name) => name === PRUEFUNG;
 
 function Quiz(props) {
   const {
@@ -40,7 +35,6 @@ function Quiz(props) {
   } = props;
 
   const { favorites, setFavorites } = useStorage();
-  const { name: screen } = useRoute();
   const current = data[currentIndex];
 
   const handleAnswer = (value: number) => () => {
@@ -55,9 +49,6 @@ function Quiz(props) {
     };
 
     setProgress([...progress, answer]);
-    if (isLearnScreen(screen)) {
-      writeProgress([...progress, answer]);
-    }
   };
 
   const getClassName = (value: number) => {
@@ -78,10 +69,6 @@ function Quiz(props) {
 
       setSelected(lastAnswer?.value ?? null);
       setCurrentIndex(nextIndex);
-
-      if (isLearnScreen(screen)) {
-        writeStep(nextIndex);
-      }
     },
     [currentIndex, progress]
   );
