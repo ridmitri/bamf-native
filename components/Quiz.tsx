@@ -14,13 +14,7 @@ import { PanGestureHandler } from "react-native-gesture-handler";
 import Header from "./Header";
 import useStorage from "@/hooks/useStorage";
 import { roundRobin } from "@/utils/roundRobin";
-import {
-  writeProgress,
-  writeStep,
-  StorageItem,
-  writeFavorites,
-  Favorite,
-} from "@/utils/storage";
+import { type StorageItem, writeFavorites } from "@/utils/storage";
 import { getPicture } from "@/assets/images/cleanpics";
 import styles, { theme } from "@/constants/styles";
 
@@ -73,7 +67,9 @@ function Quiz(props) {
     [currentIndex, progress]
   );
 
-  const onGestureEvent = (event) => {};
+  const onGestureEvent = (event) => {
+    console.log('event', event)
+  };
 
   const handleFavorite = (isFavorite) => () => {
     let nextFavorites = [];

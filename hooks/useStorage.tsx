@@ -105,7 +105,8 @@ function useLocalStorage() {
         }
 
         setLoaded(true);
-      } catch (e) {
+      } catch (err) {
+        console.warn("preload Storage data", err);
         setLoaded(true);
       }
     };

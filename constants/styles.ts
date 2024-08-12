@@ -8,6 +8,7 @@ const secondaryColor = "#23a6d5";
 const dimColor = "#8d9bc1";
 const correctColor = "#23d5ab";
 const wrongColor = "#e73c7e";
+const doneColor = "#ee7752";
 const fontSize = 16;
 const borderRadius = 4;
 const spacingStack = 10;
@@ -36,11 +37,11 @@ export const Colors = {
 };
 
 export const theme = {
-  primaryColor: "#4370e7",
-  secondaryColor: "#23a6d5",
-  correctColor: "#23d5ab",
-  gradOrange: "#ee7752",
-  spacingStack: 10,
+  primaryColor,
+  secondaryColor,
+  correctColor,
+  doneColor,
+  spacingStack,
 };
 
 const label = {

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 import Quiz from "@/components//Quiz";
 import shuffle from "@/utils/shuffle";
@@ -15,7 +15,7 @@ export default function ExaminationScreen() {
     if (progress.length === 0) {
       setData(shuffle(initialData, 30));
     }
-  }, [progress, initialData]);
+  }, [progress]);
 
   const props = {
     currentIndex,

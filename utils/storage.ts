@@ -20,12 +20,12 @@ logStorage();
 const adapter = {
   getItem: async (key: string) => {
     const item = await Storage.getItem(key);
-    console.log("Storage.getItem", key, item);
+    console.log("Storage.getItem", key);
     return item;
   },
   setItem: async (key: string, value: string) => {
     const item = await Storage.setItem(key, value);
-    console.log("Storage.setItem", key, value);
+    console.log("Storage.setItem", key);
     return item;
   },
 };
@@ -48,7 +48,8 @@ export const readProgress = async () => {
       const progress = JSON.parse(data) as StorageItem[];
       return progress.filter(Boolean);
     }
-  } catch (e) {
+  } catch (err) {
+    console.warn("readProgress error", PROGRESS_KEY, err);
     return defaultReturn;
   }
   return defaultReturn;
@@ -67,7 +68,8 @@ export const readStep = async () => {
     if (typeof storage === "string" && !Number.isNaN(Number(storage))) {
       return Number(storage);
     }
-  } catch (e) {
+  } catch (err) {
+    console.warn("readStep error", STEP_KEY, err);
     return defaultReturn;
   }
   return defaultReturn;
@@ -91,7 +93,8 @@ export const readHelpImage = async () => {
     if (typeof storage === "string") {
       return JSON.parse(storage) as HelpImage[];
     }
-  } catch (e) {
+  } catch (err) {
+    console.warn("readHelpImage error", HELP_IMAGE_KEY, err);
     return defaultReturn;
   }
   return defaultReturn;
@@ -117,7 +120,8 @@ export const readFavorites = async () => {
     if (typeof storage === "string") {
       return JSON.parse(storage) as Favorite[];
     }
-  } catch (e) {
+  } catch (err) {
+    console.warn("readFavorites error", FAVORITES_KEY, err);
     return defaultReturn;
   }
   return defaultReturn;

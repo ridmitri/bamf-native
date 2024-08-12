@@ -1,4 +1,4 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
 import { theme } from "@/constants/styles";
 
 export default function Progress(props) {
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   },
   complete: {
     flex: 1,
-    backgroundColor: theme.gradOrange,
+    backgroundColor: theme.doneColor,
     opacity: 1,
   },
 });
