@@ -10,7 +10,6 @@ import { FontAwesome, EvilIcons, MaterialIcons } from "@expo/vector-icons";
 import ProgressBar from "./ProgressBar";
 
 import styles from "@/constants/styles";
-import { GESPEICHERTE } from "@/constants";
 import useStorage from "@/hooks/useStorage";
 import { useDrawerStatus } from "@react-navigation/drawer";
 import { routes } from "@/constants";
