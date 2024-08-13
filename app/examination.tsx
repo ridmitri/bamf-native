@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 
 import Quiz from "@/components//Quiz";
 import shuffle from "@/utils/shuffle";
-import getInitialData, { Entity } from "@/utils/initialData";
+import getInitialData from "@/utils/initialData";
 import { StorageItem } from "@/utils/storage";
+import { QuizEntity } from "@/types";
 
 const initialData = getInitialData();
 
@@ -11,7 +12,7 @@ export default function ExaminationScreen() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [progress, setProgress] = useState<StorageItem[]>([]);
-  const [data, setData] = useState<Entity[]>([]);
+  const [data, setData] = useState<QuizEntity[]>([]);
 
   useEffect(() => {
     if (progress.length === 0) {

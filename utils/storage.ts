@@ -1,3 +1,4 @@
+import type { Favorite, HelpImage } from "@/types";
 import Storage from "@react-native-async-storage/async-storage";
 
 const CHANGED_KEYS = [] as string[];
@@ -79,11 +80,6 @@ export const writeStep = async (step: number) => {
   await adapter.setItem(STEP_KEY, String(step));
 };
 
-type HelpImage = {
-  id: string;
-  question: string;
-};
-
 const HELP_IMAGE_KEY = "bamf.v1.help";
 
 export const readHelpImage = async () => {
@@ -107,11 +103,6 @@ export const writeHelpImage = async (id: string, question: string) => {
 };
 
 const FAVORITES_KEY = "bamf.v1.favorites";
-
-export type Favorite = {
-  id: string;
-  createdAt: string;
-};
 
 export const readFavorites = async () => {
   const defaultReturn = [] as Favorite[];

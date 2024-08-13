@@ -2,22 +2,9 @@ import { useState, useEffect } from "react";
 
 import useStorage from "@/hooks/useStorage";
 import Quiz from "@/components/Quiz";
-import initialData from "@/data.json";
-import { Favorite, StorageItem } from "@/utils/storage";
+import { type StorageItem } from "@/utils/storage";
 import { roundRobin } from "@/utils/roundRobin";
-
-const getFavoritesData = (favorites) => {
-  const sortedData = favorites.sort(
-    (a: Favorite, b: Favorite) =>
-      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
-
-  const data = sortedData.map((item) =>
-    initialData.find((dataItem) => dataItem.id === item.id)
-  );
-
-  return data;
-};
+import { getFavoritesData } from "@/utils/favorites";
 
 export default function FavoritesScreen() {
   const { favorites } = useStorage();
