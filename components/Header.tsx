@@ -13,9 +13,19 @@ import styles from "@/constants/styles";
 import useStorage from "@/hooks/useStorage";
 import { useDrawerStatus } from "@react-navigation/drawer";
 import { routes } from "@/constants";
+import { QuizEntity } from "@/types";
+
 const isFavoritesScreen = (name: string) => name === "favorites";
 
-export default function Header(props) {
+type HeaderProps = {
+  currentIndex: number;
+  handlePicker: (currentIndex: number, selectedIndex?: number) => () => void;
+  progress: number;
+  resetProgress: number;
+  data: QuizEntity[];
+};
+
+export default function Header(props: HeaderProps) {
   const { currentIndex, handlePicker, progress, resetProgress, data } = props;
   const { setFavorites } = useStorage();
   const navigation = useNavigation();

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 import useStorage from "@/hooks/useStorage";
-import Quiz from "@/components/Quiz";
+import Quiz from "@/components/quiz/Quiz";
 import { type StorageItem } from "@/utils/storage";
 import { roundRobin } from "@/utils/roundRobin";
 import { getFavoritesData } from "@/utils/favorites";

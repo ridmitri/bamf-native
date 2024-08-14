@@ -4,9 +4,9 @@ import {
   readProgress,
   readStep,
   readFavorites,
-  Favorite,
   StorageItem,
 } from "@/utils/storage";
+import type { Favorite } from "@/types";
 import styles, { theme } from "@/constants/styles";
 
 const INITIAL_STORAGE = {

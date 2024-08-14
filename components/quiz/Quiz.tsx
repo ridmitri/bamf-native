@@ -11,14 +11,25 @@ import { FontAwesome } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { PanGestureHandler } from "react-native-gesture-handler";
 
-import Header from "./Header";
+import Header from "@/components/Header";
 import useStorage from "@/hooks/useStorage";
 import { roundRobin } from "@/utils/roundRobin";
 import { type StorageItem, writeFavorites } from "@/utils/storage";
 import { getPicture } from "@/assets/images/cleanpics";
 import styles, { theme } from "@/constants/styles";
+import { Favorite, QuizEntity } from "@/types";
 
-function Quiz(props) {
+type QuizProps = {
+  currentIndex: number;
+  setCurrentIndex: (currentIndex: number) => void;
+  selected: number | null;
+  setSelected: (selected: number | null) => void;
+  progress: StorageItem[];
+  setProgress: (progress: StorageItem[]) => void;
+  data: QuizEntity[];
+};
+
+function Quiz(props: QuizProps) {
   const {
     currentIndex,
     setCurrentIndex,
@@ -68,11 +79,11 @@ function Quiz(props) {
   );
 
   const onGestureEvent = (event) => {
-    console.log('event', event)
+    console.log("event", event);
   };
 
-  const handleFavorite = (isFavorite) => () => {
-    let nextFavorites = [];
+  const handleFavorite = (isFavorite: boolean) => () => {
+    let nextFavorites: Favorite[] = [];
     if (isFavorite) {
       nextFavorites = [...favorites.filter((item) => item.id !== current.id)];
     } else {
