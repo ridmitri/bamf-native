@@ -97,7 +97,7 @@ function Quiz(props: QuizProps) {
     writeFavorites(nextFavorites);
   };
 
-  const isFavorite = favorites.find((item) => item.id === current?.id);
+  const isFavorite = !!favorites.find((item) => item.id === current?.id);
   const cleanPic = getPicture(current?.id);
 
   return (

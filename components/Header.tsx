@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { View, Text, Pressable, Alert } from "react-native";
 import { Picker } from "@react-native-picker/picker";
-import {
-  useNavigation,
-  DrawerActions,
-  useRoute,
-} from "@react-navigation/native";
+import { DrawerActions, useRoute } from "@react-navigation/native";
+import { useNavigation } from "expo-router";
 import { FontAwesome, EvilIcons, MaterialIcons } from "@expo/vector-icons";
 import ProgressBar from "./ProgressBar";
 
@@ -14,13 +11,14 @@ import useStorage from "@/hooks/useStorage";
 import { useDrawerStatus } from "@react-navigation/drawer";
 import { routes } from "@/constants";
 import { QuizEntity } from "@/types";
+import { StorageItem } from "@/utils/storage";
 
 const isFavoritesScreen = (name: string) => name === "favorites";
 
 type HeaderProps = {
   currentIndex: number;
   handlePicker: (currentIndex: number, selectedIndex?: number) => () => void;
-  progress: number;
+  progress: StorageItem[];
   resetProgress: () => void;
   data: QuizEntity[];
 };
@@ -69,7 +67,9 @@ export default function Header(props: HeaderProps) {
             <FontAwesome name={"navicon"} size={24} color={"white"} />
           </Pressable>
         )}
-        <Text style={styles.subheader}>{routes[route.name]}</Text>
+        <Text style={styles.subheader}>
+          {routes[route.name as keyof typeof routes]}
+        </Text>
         {current && (
           <Text
             style={[styles.picker]}

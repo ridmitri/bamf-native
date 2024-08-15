@@ -1,7 +1,14 @@
 import { View, StyleSheet } from "react-native";
 import { theme } from "@/constants/styles";
+import { QuizEntity } from "@/types";
+import { StorageItem } from "@/utils/storage";
 
-export default function Progress(props) {
+type Props = {
+  data: QuizEntity[];
+  progress: StorageItem[];
+};
+
+export default function Progress(props: Props) {
   const { data, progress } = props;
 
   const dataIds = data.map((item) => item.id);
