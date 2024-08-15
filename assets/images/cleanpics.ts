@@ -1,4 +1,6 @@
-const cleanpics: Record<string, string> = {
+import { ImageSourcePropType } from "react-native";
+
+const cleanpics: Record<string, ImageSourcePropType> = {
   "17212": require("./cleanpics/17212.png"),
   "17213": require("./cleanpics/17213.png"),
   "17234": require("./cleanpics/17234.png"),

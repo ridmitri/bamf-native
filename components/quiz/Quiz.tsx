@@ -9,7 +9,6 @@ import {
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { PanGestureHandler } from "react-native-gesture-handler";
 
 import Header from "@/components/Header";
 import useStorage from "@/hooks/useStorage";
@@ -59,13 +58,14 @@ function Quiz(props: QuizProps) {
 
   const getClassName = (value: number) => {
     if (selected !== value || selected === null) {
-      return "unselected";
+      return null;
     }
-    return selected === current.correct ? "correct" : "wrong";
+    return selected === current.correct ? styles.correct : styles.wrong;
   };
 
   const onGoto = useCallback(
     (goto: number, selectedIndex?: number) => () => {
+      console.log("onGoto", goto);
       const index = selectedIndex ?? currentIndex;
       const nextIndex = selectedIndex ?? roundRobin(index + goto, data.length);
       const lastAnswer = [...progress]
@@ -77,10 +77,6 @@ function Quiz(props: QuizProps) {
     },
     [currentIndex, progress]
   );
-
-  const onGestureEvent = (event) => {
-    console.log("event", event);
-  };
 
   const handleFavorite = (isFavorite: boolean) => () => {
     let nextFavorites: Favorite[] = [];
@@ -124,61 +120,57 @@ function Quiz(props: QuizProps) {
         />
         {current && (
           <ScrollView style={styles.layout}>
-            <PanGestureHandler onGestureEvent={onGestureEvent}>
-              <>
-                <View style={[styles.container, styles.containerBg]}>
-                  <View style={styles.wrapper}>
-                    <View style={styles.h3}>
-                      <Text style={styles.question}>{current.question}</Text>
-                      <Pressable
-                        style={styles.favorite}
-                        onPress={handleFavorite(isFavorite)}
-                      >
-                        <FontAwesome
-                          name={isFavorite ? "star" : "star-o"}
-                          size={24}
-                          color={theme.primaryColor}
-                        />
-                      </Pressable>
-                    </View>
-                    {cleanPic && (
-                      <Image
-                        style={styles.picture}
-                        resizeMode="contain"
-                        source={cleanPic}
-                      />
-                    )}
-                  </View>
+            <View style={[styles.container, styles.containerBg]}>
+              <View style={styles.wrapper}>
+                <View style={styles.h3}>
+                  <Text style={styles.question}>{current.question}</Text>
+                  <Pressable
+                    style={styles.favorite}
+                    onPress={handleFavorite(isFavorite)}
+                  >
+                    <FontAwesome
+                      name={isFavorite ? "star" : "star-o"}
+                      size={24}
+                      color={theme.primaryColor}
+                    />
+                  </Pressable>
                 </View>
-                <View style={styles.ul}>
-                  {current.options.map((label, value) => (
-                    <Pressable
-                      key={label}
-                      style={[styles.li, styles[getClassName(value)]]}
-                      onPress={handleAnswer(value)}
-                    >
-                      <Text style={[styles.label, styles[getClassName(value)]]}>
-                        {label}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-                {data.length > 1 && (
-                  <View style={[styles.controls]}>
-                    <Pressable
-                      onPress={onGoto(-1)}
-                      style={[styles.control, styles.prev]}
-                    >
-                      <Text style={[styles.button]}>Zurück</Text>
-                    </Pressable>
-                    <View style={[styles.controlDivider]} />
-                    <Pressable onPress={onGoto(1)} style={[styles.control]}>
-                      <Text style={[styles.button]}>Weiter</Text>
-                    </Pressable>
-                  </View>
+                {cleanPic && (
+                  <Image
+                    style={styles.picture}
+                    resizeMode="contain"
+                    source={cleanPic}
+                  />
                 )}
-              </>
-            </PanGestureHandler>
+              </View>
+            </View>
+            <View style={styles.ul}>
+              {current.options.map((label, value) => (
+                <Pressable
+                  key={label}
+                  style={[styles.li, getClassName(value)]}
+                  onPress={handleAnswer(value)}
+                >
+                  <Text style={[styles.label, getClassName(value)]}>
+                    {label}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+            {data.length > 1 && (
+              <View style={[styles.controls]}>
+                <Pressable
+                  onPress={onGoto(-1)}
+                  style={[styles.control, styles.prev]}
+                >
+                  <Text style={[styles.button]}>Zurück</Text>
+                </Pressable>
+                <View style={[styles.controlDivider]} />
+                <Pressable onPress={onGoto(1)} style={[styles.control]}>
+                  <Text style={[styles.button]}>Weiter</Text>
+                </Pressable>
+              </View>
+            )}
           </ScrollView>
         )}
 
