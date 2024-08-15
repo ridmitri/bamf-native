@@ -21,7 +21,7 @@ type HeaderProps = {
   currentIndex: number;
   handlePicker: (currentIndex: number, selectedIndex?: number) => () => void;
   progress: number;
-  resetProgress: number;
+  resetProgress: () => void;
   data: QuizEntity[];
 };
 

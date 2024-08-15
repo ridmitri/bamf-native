@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { Favorite } from "@/types";
-import { clone } from "remeda";
+import clone from "@ungap/structured-clone";
 
 export const createFavorite = (favorite: Partial<Favorite> = {}): Favorite => {
   const item: Favorite = {

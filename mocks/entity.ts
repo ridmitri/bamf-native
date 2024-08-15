@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { QuizEntity } from "@/types";
-import { clone } from "remeda";
+import clone from "@ungap/structured-clone";
 
 export const createQuizEntity = (
   entity: Partial<QuizEntity> = {}

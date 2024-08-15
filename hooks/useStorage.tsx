@@ -9,11 +9,12 @@ import {
 import type { Favorite } from "@/types";
 import styles, { theme } from "@/constants/styles";
 
-const INITIAL_STORAGE = {
+const INITIAL_STORAGE: Context = {
   learnIndex: 0,
   learnSelected: null,
   learnProgress: [],
   favorites: [] as Favorite[],
+  setFavorites: () => {},
 };
 
 type Context = {
@@ -21,7 +22,7 @@ type Context = {
   learnSelected: null | number;
   learnProgress: StorageItem[];
   favorites: Favorite[];
-  setFavorites?: React.Dispatch<React.SetStateAction<Favorite[]>>;
+  setFavorites: React.Dispatch<React.SetStateAction<Favorite[]>>;
 };
 
 const StorageContext = createContext<Context & { [key: string]: unknown }>(
