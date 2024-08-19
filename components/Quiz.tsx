@@ -66,7 +66,6 @@ function Quiz(props: QuizProps) {
 
   const onGoto = useCallback(
     (goto: number, selectedIndex?: number) => () => {
-      console.log("onGoto", goto);
       const index = selectedIndex ?? currentIndex;
       const nextIndex = selectedIndex ?? roundRobin(index + goto, data.length);
       const lastAnswer = [...progress]
