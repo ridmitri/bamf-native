@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext, createContext } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import {
   readProgress,
   readStep,
@@ -7,7 +7,7 @@ import {
   StorageItem,
 } from "@/utils/storage";
 import type { Favorite } from "@/types";
-import styles, { theme } from "@/constants/styles";
+import { theme } from "@/constants/styles";
 
 const INITIAL_STORAGE: Context = {
   learnIndex: 0,
@@ -123,3 +123,11 @@ function useLocalStorage() {
     isLoaded: loaded,
   };
 }
+
+const styles = StyleSheet.create({
+  fullSCreen: {
+    flex: 1,
+    justifyContent: "center",
+    flexDirection: "row",
+  },
+});

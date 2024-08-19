@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Quiz from "@/components/quiz/Quiz";
+import Quiz from "@/components/Quiz";
 import useStorage from "@/hooks/useStorage";
 import { writeProgress, writeStep, StorageItem } from "@/utils/storage";
 import data from "@/data.json";

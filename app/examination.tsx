@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import Quiz from "@/components/quiz/Quiz";
+import Quiz from "@/components/Quiz";
 import shuffle from "@/utils/shuffle";
 import getInitialData from "@/utils/initialData";
 import { StorageItem } from "@/utils/storage";

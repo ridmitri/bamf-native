@@ -1,3 +1,4 @@
+import { StyleSheet, StatusBar } from "react-native";
 import { useState } from "react";
 import { View, Text, Pressable, Alert } from "react-native";
 import { Picker } from "@react-native-picker/picker";
@@ -6,7 +7,7 @@ import { useNavigation } from "expo-router";
 import { FontAwesome, EvilIcons, MaterialIcons } from "@expo/vector-icons";
 import ProgressBar from "./ProgressBar";
 
-import styles from "@/constants/styles";
+import { theme } from "@/constants/styles";
 import useStorage from "@/hooks/useStorage";
 import { useDrawerStatus } from "@react-navigation/drawer";
 import { routes } from "@/constants";
@@ -102,7 +103,7 @@ export default function Header(props: HeaderProps) {
         >
           {data.map((item, index) => (
             <Picker.Item
-              color="white"
+              color={theme.invertedTextColor}
               key={item.id}
               value={index}
               label={String(index + 1)}
@@ -114,3 +115,49 @@ export default function Header(props: HeaderProps) {
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  navigation: {
+    opacity: 0.85,
+  },
+  undo: {
+    width: 40,
+    justifyContent: "center",
+    alignItems: "flex-end",
+  },
+  delete: {
+    width: 30,
+    justifyContent: "center",
+    alignItems: "flex-end",
+    opacity: 0.75,
+  },
+  header: {
+    paddingHorizontal: theme.spacingStack * 2,
+    marginTop: StatusBar.currentHeight,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    height: 60,
+  },
+  subheader: {
+    alignItems: "center",
+    flex: 1,
+    fontSize: theme.fontSize * 1.2,
+    fontWeight: "600",
+    color: theme.invertedTextColor,
+    textAlign: "center",
+  },
+  picker: {
+    fontSize: theme.fontSize,
+    fontWeight: "600",
+    color: theme.invertedTextColor,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, .5)",
+    borderRadius: 2,
+  },
+  drawerLabel: {
+    fontSize: theme.fontSize * 1.2,
+    color: theme.invertedTextColor,
+    fontWeight: "600",
+  },
+});

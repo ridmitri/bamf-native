@@ -6,6 +6,7 @@ import {
   Pressable,
   ScrollView,
   SafeAreaView,
+  StyleSheet,
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -15,7 +16,7 @@ import useStorage from "@/hooks/useStorage";
 import { roundRobin } from "@/utils/roundRobin";
 import { type StorageItem, writeFavorites } from "@/utils/storage";
 import { getPicture } from "@/assets/images/cleanpics";
-import styles, { theme } from "@/constants/styles";
+import { theme } from "@/constants/styles";
 import { Favorite, QuizEntity } from "@/types";
 
 type QuizProps = {
@@ -189,3 +190,95 @@ function Quiz(props: QuizProps) {
 }
 
 export default Quiz;
+
+const styles = StyleSheet.create({
+
+  layout: {
+    flex: 1,
+    paddingHorizontal: theme.spacingStack * 2,
+  },
+  containerBg: {
+    borderRadius: theme.borderRadius,
+    backgroundColor: theme.backgroundColor,
+  },
+  container: {
+    paddingVertical: theme.spacingStack * 2,
+    marginBottom: 20,
+  },
+  wrapper: {
+    paddingHorizontal: theme.spacingInline,
+  },
+  h3: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  question: {
+    fontSize: theme.fontSize * 1.2,
+    lineHeight: theme.fontSize * 1.5,
+    color: theme.textColor,
+    flex: 1,
+  },
+  favorite: {
+    width: theme.spacingStack * 3,
+    height: theme.spacingStack * 3,
+    alignItems: "flex-end",
+    justifyContent: "flex-end",
+    alignSelf: "flex-end",
+  },
+  picture: {
+    width: "auto",
+    marginTop: theme.spacingStack,
+  },
+  ul: {
+    marginBottom: theme.spacingStack,
+  },
+  li: {
+    padding: theme.spacingInline,
+    lineHeight: 1.2 * theme.fontSize,
+    borderRadius: theme.borderRadius,
+    backgroundColor: theme.backgroundColor,
+    marginBottom: theme.fontSize,
+  },
+  liPressed: {
+    backgroundColor: "rgba(67, 112, 231, 0.1)",
+  },
+  label: {
+    fontSize: theme.fontSize,
+    color: theme.textColor,
+  },
+  correct: {
+    color: theme.invertedTextColor,
+    backgroundColor: theme.correctColor,
+  },
+  wrong: {
+    backgroundColor: theme.wrongColor,
+    color: theme.invertedTextColor,
+  },
+  controls: {
+    flexDirection: "row",
+    height: 60,
+    marginBottom: theme.spacingStack * 2,
+    borderRadius: theme.borderRadius,
+  },
+  control: {
+    flex: 1,
+    alignSelf: "stretch",
+    backgroundColor: theme.primaryColor,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.borderRadius,
+  },
+  controlDivider: {
+    width: theme.spacingStack * 2,
+  },
+  prev: {
+    backgroundColor: theme.dimColor,
+  },
+  button: {
+    fontSize: theme.fontSize * 1.2,
+    color: theme.invertedTextColor,
+    fontWeight: "600",
+  },
+});
+
+
