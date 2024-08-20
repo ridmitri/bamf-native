@@ -9,6 +9,8 @@ export const theme = {
   wrongColor: "#e73c7e",
   doneColor: "#ee7752",
 
+  mainGradient: ["#ee7752", "#e73c7e", "#23a6d5", "#23d5ab"],
+
   fontSize: 16,
   borderRadius: 4,
   spacingStack: 10,

@@ -4,6 +4,7 @@ import {
   readProgress,
   readStep,
   readFavorites,
+  writeFavorites,
   StorageItem,
 } from "@/utils/storage";
 import type { Favorite } from "@/types";
@@ -22,7 +23,7 @@ type Context = {
   learnSelected: null | number;
   learnProgress: StorageItem[];
   favorites: Favorite[];
-  setFavorites: React.Dispatch<React.SetStateAction<Favorite[]>>;
+  setFavorites: (items: Favorite[]) => void;
 };
 
 const StorageContext = createContext<Context & { [key: string]: unknown }>(
@@ -34,48 +35,6 @@ type Props = {
 };
 
 export const StorageProvider = ({ children }: Props): JSX.Element => {
-  const {
-    learnIndex,
-    learnSelected,
-    learnProgress,
-    initialFavorites,
-    isLoaded,
-  } = useLocalStorage();
-
-  const [favorites, setFavorites] = useState<Favorite[]>([]);
-
-  useEffect(() => {
-    if (isLoaded) {
-      setFavorites(initialFavorites);
-    }
-  }, [isLoaded]);
-
-  return (
-    <StorageContext.Provider
-      value={{
-        learnIndex,
-        learnSelected,
-        learnProgress,
-        favorites,
-        setFavorites,
-      }}
-    >
-      {isLoaded ? (
-        children
-      ) : (
-        <View style={styles.fullSCreen}>
-          <ActivityIndicator size="large" color={theme.primaryColor} />
-        </View>
-      )}
-    </StorageContext.Provider>
-  );
-};
-
-export default function useStorage() {
-  return useContext(StorageContext);
-}
-
-function useLocalStorage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [progress, setProgress] = useState<StorageItem[]>([]);
@@ -90,38 +49,59 @@ function useLocalStorage() {
           readProgress(),
           readFavorites(),
         ]);
+
         const [step, progress, favorites] = storage;
-        if (
-          progress.status === "fulfilled" &&
-          step.status === "fulfilled" &&
-          favorites.status === "fulfilled"
-        ) {
+        if (progress.status === "fulfilled" && step.status === "fulfilled") {
           const lastAnswer = progress.value.at(-1);
           setSelected(
             lastAnswer?.index === step.value ? lastAnswer?.value : null
           );
           setCurrentIndex(step.value);
           setProgress(progress.value);
-          setFavorites(favorites.value);
+        } else {
+          console.warn("Storage error: progress can not be restored.");
         }
 
-        setLoaded(true);
+        if (favorites.status === "fulfilled") {
+          setFavorites(favorites.value);
+        } else {
+          console.warn("Storage error: favorites can not be restored.");
+        }
       } catch (err) {
         console.warn("preload Storage data", err);
-        setLoaded(true);
       }
+      setLoaded(true);
     };
 
     preload();
   }, []);
 
-  return {
-    learnIndex: currentIndex,
-    learnSelected: selected,
-    learnProgress: progress,
-    initialFavorites: favorites,
-    isLoaded: loaded,
-  };
+  return (
+    <StorageContext.Provider
+      value={{
+        learnIndex: currentIndex,
+        learnSelected: selected,
+        learnProgress: progress,
+        favorites,
+        setFavorites: (items: Favorite[]) => {
+          setFavorites(items);
+          writeFavorites(items);
+        },
+      }}
+    >
+      {loaded ? (
+        children
+      ) : (
+        <View style={styles.fullSCreen}>
+          <ActivityIndicator size="large" color={theme.primaryColor} />
+        </View>
+      )}
+    </StorageContext.Provider>
+  );
+};
+
+export default function useStorage() {
+  return useContext(StorageContext);
 }
 
 const styles = StyleSheet.create({

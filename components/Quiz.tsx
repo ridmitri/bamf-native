@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import {
   Image,
   Text,
@@ -14,7 +13,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Header from "@/components/Header";
 import useStorage from "@/hooks/useStorage";
 import { roundRobin } from "@/utils/roundRobin";
-import { type StorageItem, writeFavorites } from "@/utils/storage";
+import { type StorageItem } from "@/utils/storage";
 import { getPicture } from "@/assets/images/cleanpics";
 import { theme } from "@/constants/styles";
 import { Favorite, QuizEntity } from "@/types";
@@ -57,26 +56,23 @@ function Quiz(props: QuizProps) {
     setProgress([...progress, answer]);
   };
 
-  const getClassName = (value: number) => {
+  const getControlStyle = (value: number) => {
     if (selected !== value || selected === null) {
       return null;
     }
     return selected === current.correct ? styles.correct : styles.wrong;
   };
 
-  const onGoto = useCallback(
-    (goto: number, selectedIndex?: number) => () => {
-      const index = selectedIndex ?? currentIndex;
-      const nextIndex = selectedIndex ?? roundRobin(index + goto, data.length);
-      const lastAnswer = [...progress]
-        .reverse()
-        .find((answer) => answer.id === data[nextIndex].id);
+  const onGoto = (goto: number, selectedIndex?: number) => () => {
+    const index = selectedIndex ?? currentIndex;
+    const nextIndex = selectedIndex ?? roundRobin(index + goto, data.length);
+    const lastAnswer = [...progress]
+      .reverse()
+      .find((answer) => answer.id === data[nextIndex].id);
 
-      setSelected(lastAnswer?.value ?? null);
-      setCurrentIndex(nextIndex);
-    },
-    [currentIndex, progress]
-  );
+    setSelected(lastAnswer?.value ?? null);
+    setCurrentIndex(nextIndex);
+  };
 
   const handleFavorite = (isFavorite: boolean) => () => {
     let nextFavorites: Favorite[] = [];
@@ -90,7 +86,6 @@ function Quiz(props: QuizProps) {
     }
 
     setFavorites(nextFavorites);
-    writeFavorites(nextFavorites);
   };
 
   const isFavorite = !!favorites.find((item) => item.id === current?.id);
@@ -101,7 +96,7 @@ function Quiz(props: QuizProps) {
       start={{ x: 0, y: -1 }}
       end={{ x: 0, y: 1 }}
       locations={[0, 0.5, 0.7, 1]}
-      colors={["#ee7752", "#e73c7e", "#23a6d5", "#23d5ab"]}
+      colors={theme.mainGradient}
       style={{
         flex: 1,
       }}
@@ -148,10 +143,10 @@ function Quiz(props: QuizProps) {
               {current.options.map((label, value) => (
                 <Pressable
                   key={label}
-                  style={[styles.li, getClassName(value)]}
+                  style={[styles.li, getControlStyle(value)]}
                   onPress={handleAnswer(value)}
                 >
-                  <Text style={[styles.label, getClassName(value)]}>
+                  <Text style={[styles.label, getControlStyle(value)]}>
                     {label}
                   </Text>
                 </Pressable>
@@ -191,7 +186,6 @@ function Quiz(props: QuizProps) {
 export default Quiz;
 
 const styles = StyleSheet.create({
-
   layout: {
     flex: 1,
     paddingHorizontal: theme.spacingStack * 2,
@@ -279,5 +273,3 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 });
-
-
