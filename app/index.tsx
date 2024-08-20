@@ -1,29 +1,27 @@
 import { useState } from "react";
 import Quiz from "@/components/Quiz";
 import useStorage from "@/hooks/useStorage";
-import { writeProgress, writeStep, StorageItem } from "@/utils/storage";
-import data from "@/data.json";
+import getInitialData from "@/utils/initialData";
 
 export default function LearnScreen() {
-  const { learnIndex, learnSelected, learnProgress } = useStorage();
-  const [currentIndex, setCurrentIndex] = useState(learnIndex);
-  const [selected, setSelected] = useState<number | null>(learnSelected);
-  const [progress, setProgress] = useState<StorageItem[]>(learnProgress);
+  const {
+    currentIndex,
+    setCurrentIndex,
+    getLastSelectedValue,
+    progress,
+    setProgress,
+  } = useStorage();
 
+  const lastSelected = getLastSelectedValue();
+  const [selected, setSelected] = useState<number | null>(lastSelected);
   const props = {
     currentIndex,
-    setCurrentIndex: (nextIndex: number) => {
-      setCurrentIndex(nextIndex);
-      writeStep(nextIndex);
-    },
+    setCurrentIndex,
     selected,
     setSelected,
     progress,
-    setProgress: (currentProgress: StorageItem[]) => {
-      writeProgress(currentProgress);
-      setProgress(currentProgress);
-    },
+    setProgress,
   };
 
-  return <Quiz {...props} data={data} />;
+  return <Quiz {...props} data={getInitialData()} />;
 }

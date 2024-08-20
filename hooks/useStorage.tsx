@@ -6,22 +6,28 @@ import {
   readFavorites,
   writeFavorites,
   StorageItem,
+  writeStep,
+  writeProgress,
 } from "@/utils/storage";
 import type { Favorite } from "@/types";
 import { theme } from "@/constants/styles";
 
 const INITIAL_STORAGE: Context = {
-  learnIndex: 0,
-  learnSelected: null,
-  learnProgress: [],
+  currentIndex: 0,
+  progress: [],
   favorites: [] as Favorite[],
   setFavorites: () => {},
+  setCurrentIndex: () => {},
+  setProgress: () => {},
+  getLastSelectedValue: () => null,
 };
 
 type Context = {
-  learnIndex: number;
-  learnSelected: null | number;
-  learnProgress: StorageItem[];
+  currentIndex: number;
+  setCurrentIndex: (currentIndex: number) => void;
+  progress: StorageItem[];
+  setProgress: (progress: StorageItem[]) => void;
+  getLastSelectedValue: () => number | null;
   favorites: Favorite[];
   setFavorites: (items: Favorite[]) => void;
 };
@@ -36,7 +42,6 @@ type Props = {
 
 export const StorageProvider = ({ children }: Props): JSX.Element => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
   const [progress, setProgress] = useState<StorageItem[]>([]);
   const [favorites, setFavorites] = useState<Favorite[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -52,10 +57,6 @@ export const StorageProvider = ({ children }: Props): JSX.Element => {
 
         const [step, progress, favorites] = storage;
         if (progress.status === "fulfilled" && step.status === "fulfilled") {
-          const lastAnswer = progress.value.at(-1);
-          setSelected(
-            lastAnswer?.index === step.value ? lastAnswer?.value : null
-          );
           setCurrentIndex(step.value);
           setProgress(progress.value);
         } else {
@@ -79,9 +80,20 @@ export const StorageProvider = ({ children }: Props): JSX.Element => {
   return (
     <StorageContext.Provider
       value={{
-        learnIndex: currentIndex,
-        learnSelected: selected,
-        learnProgress: progress,
+        currentIndex,
+        setCurrentIndex: (nextIndex: number) => {
+          setCurrentIndex(nextIndex);
+          writeStep(nextIndex);
+        },
+        progress,
+        setProgress: (currentProgress: StorageItem[]) => {
+          writeProgress(currentProgress);
+          setProgress(currentProgress);
+        },
+        getLastSelectedValue: () => {
+          const lastAnswer = progress.at(-1);
+          return lastAnswer?.index === currentIndex ? lastAnswer.value : null;
+        },
         favorites,
         setFavorites: (items: Favorite[]) => {
           setFavorites(items);

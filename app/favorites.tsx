@@ -23,9 +23,9 @@ export default function FavoritesScreen() {
     const nextData = getFavoritesData(favorites);
     const current = nextData[nextIndex];
 
-    const lastAnswer = [...nextProgress]
-      .reverse()
-      .find((answer) => answer.id === current.id);
+    const lastAnswer = [...nextProgress].find(
+      (answer) => answer.id === current.id
+    );
 
     setSelected(lastAnswer?.value ?? null);
 
