@@ -6,17 +6,17 @@ Test questions have been copied from the BAMF website. Updated for Berlin, Augus
 
 The app consists of three screens: Learning, Favorites, and Testing.
 
-Data Entities:
+### Data Entities
 
 - **Static:** Test Questions List.
 - **Dynamic:** Progress (tracked separately on each screen) and Favorites (shared across screens).
 
-Data Storage:
+### Data Storage
 
 - **Persistent Storage:** Learning Progress and Favorites List (using expo-storage).
-- **Temporary Storage:** Favorties and Testing Progress (using React useState).
+- **Temporary Storage:** Favorties Progress and Testing Progress (using React useState).
 
-Data Management:
+### Data Management
 
 All data is preloaded at startup and managed through React Context.
 
