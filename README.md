@@ -1,16 +1,27 @@
-# Learning App for German citizenship test.
+# German Citizenship Test Learning App
 
 Test questions have been copied from the BAMF website. Updated for Berlin, August 2024.
 
 ## State management
 
-There are 3 screens: Lernen, Gespecherte and Prüfung. 
+The app consists of three screens: Learning, Favorites, and Testing.
 
-There is 1 static data entity: Test questions list.
-There are 2 user data entities: Progress and Favorites.
+Data Entities:
 
-Each of the screens has a slightly different progress tracking. Lernen Progress uses persistent storage by utilizing expo-storage. Gespeicherte and Prüfung Progress use memory storage by utilizing React.useState.
+- **Static:** Test Questions List.
+- **Dynamic:** Progress (tracked separately on each screen) and Favorites (shared across screens).
 
-Each screen has its own isolated Progress tracking.
+Data Storage:
 
-Favorites are shared across all screens. They are stored in the persistent data storage. 
+- **Persistent Storage:** Learning Progress and Favorites List (using expo-storage).
+- **Temporary Storage:** Favorties and Testing Progress (using React useState).
+
+Data Management:
+
+All data is preloaded at startup and managed through React Context.
+
+### Components composition
+
+All three screens share a similar UI but manage Progress state differently. They all utilize the same Quiz component, with state passed through props.
+
+Since the Favorites state is shared across all screens, it is accessed directly using the `useStorage` hook.
