@@ -6,44 +6,52 @@ import { type StorageItem } from "@/utils/storage";
 import { roundRobin } from "@/utils/roundRobin";
 import { getFavoritesData } from "@/utils/favorites";
 
+type ScreenState = {
+  selected: number | null;
+  currentIndex: number;
+  progress: StorageItem[];
+};
+
+const INITIAL_STATE: ScreenState = {
+  selected: null,
+  currentIndex: 0,
+  progress: [],
+};
+
 export default function FavoritesScreen() {
   const { favorites } = useStorage();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [progress, setProgress] = useState<StorageItem[]>([]);
+  const [state, setState] = useState<ScreenState>(INITIAL_STATE);
 
   useEffect(() => {
-    const nextIndex = roundRobin(currentIndex, favorites.length);
-    setCurrentIndex(nextIndex);
-    const favoritesIds = favorites.map((item) => item.id);
-    const nextProgress = progress.filter((item) =>
-      favoritesIds.includes(item.id)
-    );
+    setState(({ progress, currentIndex }) => {
+      const nextIndex = roundRobin(currentIndex, favorites.length);
+      const favoritesIds = favorites.map((item) => item.id);
+      const nextProgress = progress.filter((item) =>
+        favoritesIds.includes(item.id)
+      );
+      const favoritesData = getFavoritesData(favorites);
+      const nextSelected =
+        nextProgress.find((item) => item.id === favoritesData[nextIndex].id)
+          ?.value ?? null;
 
-    const nextData = getFavoritesData(favorites);
-    const current = nextData[nextIndex];
-
-    const lastAnswer = [...nextProgress].find(
-      (answer) => answer.id === current.id
-    );
-
-    setSelected(lastAnswer?.value ?? null);
-
-    const nextSelected =
-      [...nextProgress].reverse().find((item) => item.id === current.id)
-        ?.value || null;
-
-    setSelected(nextSelected);
-    setProgress(nextProgress);
+      return {
+        currentIndex: nextIndex,
+        progress: nextProgress,
+        selected: nextSelected,
+      };
+    });
   }, [favorites]);
 
   const props = {
-    currentIndex,
-    setCurrentIndex,
-    selected,
-    setSelected,
-    progress,
-    setProgress,
+    ...state,
+    setCurrentIndex: (currentIndex: number) =>
+      setState((state) => ({ ...state, currentIndex })),
+
+    setSelected: (selected: number | null) =>
+      setState((state) => ({ ...state, selected })),
+
+    setProgress: (progress: StorageItem[]) =>
+      setState((state) => ({ ...state, progress })),
   };
 
   return <Quiz data={getFavoritesData(favorites)} {...props} />;

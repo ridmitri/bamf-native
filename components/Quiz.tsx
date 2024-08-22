@@ -53,7 +53,9 @@ function Quiz(props: QuizProps) {
       correct: current.correct,
     };
 
-    setProgress([...progress, answer]);
+    // track only 1 attempt per question
+    // filter out existing progress when update it with the new answer
+    setProgress([...progress.filter((item) => item.id !== answer.id), answer]);
   };
 
   const getControlStyle = (value: number) => {
@@ -66,11 +68,11 @@ function Quiz(props: QuizProps) {
   const onGoto = (goto: number, selectedIndex?: number) => () => {
     const index = selectedIndex ?? currentIndex;
     const nextIndex = selectedIndex ?? roundRobin(index + goto, data.length);
-    const lastAnswer = [...progress]
-      .reverse()
-      .find((answer) => answer.id === data[nextIndex].id);
+    const nextSelected =
+      [...progress].find((answer) => answer.id === data[nextIndex].id)?.value ??
+      null;
 
-    setSelected(lastAnswer?.value ?? null);
+    setSelected(nextSelected);
     setCurrentIndex(nextIndex);
   };
 
