@@ -1,0 +1,12 @@
+# pokemon-lookup.yaml
+appId: com.ridmitri.bamf
+onFlowStart:
+  - runFlow: ../common/setup.yaml
+  - startRecording: recording-
+  
+onFlowComplete:
+  - stopRecording
+---
+
+- runFlow: '../subflow/favorites.yaml'
+- runFlow: '../subflow/progress.yaml'

@@ -1,0 +1,38 @@
+# learn.yaml
+appId: com.ridmitri.bamf
+onFlowComplete:
+  # go to landing screen
+  - tapOn:
+      id: "toggle-drawer"
+  - tapOn: "Lernen"
+
+---
+- tapOn: ".*die Menschen das Wahlrecht.*"
+- assertVisible:
+    text: ".*die Menschen das Wahlrecht.*"
+    selected: true
+- assertVisible:
+    text: ".*hier Meinungsfreiheit gilt.*"
+    selected: false
+
+- tapOn: ".*hier Meinungsfreiheit gilt.*"
+- assertVisible:
+    text: ".*hier Meinungsfreiheit gilt.*"
+    selected: true
+- assertVisible:
+    text: ".*die Menschen das Wahlrecht.*"
+    selected: false
+
+- tapOn: "Weiter"
+- tapOn: ".*Religionsunterricht teilnimmt.*"
+- assertVisible:
+    text: ".*Religionsunterricht teilnimmt.*"
+    selected: true
+
+- tapOn: "Zurück"
+- assertVisible:
+    text: ".*hier Meinungsfreiheit gilt.*"
+    selected: true
+- assertVisible:
+    text: ".*die Menschen das Wahlrecht.*"
+    selected: false

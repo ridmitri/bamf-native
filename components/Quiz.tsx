@@ -124,11 +124,14 @@ function Quiz(props: QuizProps) {
                   <Pressable
                     style={styles.favorite}
                     onPress={handleFavorite(isFavorite)}
+                    aria-selected={isFavorite}
                   >
                     <FontAwesome
                       name={isFavorite ? "star" : "star-o"}
                       size={24}
+                      testID="favorite-icon"
                       color={theme.primaryColor}
+                      semanticLabel="star-icon"
                     />
                   </Pressable>
                 </View>
@@ -147,9 +150,11 @@ function Quiz(props: QuizProps) {
                   key={label}
                   style={[styles.li, getControlStyle(value)]}
                   onPress={handleAnswer(value)}
+                  aria-selected={selected === value && selected !== null}
                 >
                   <Text style={[styles.label, getControlStyle(value)]}>
                     {label}
+                    {/* {String(selected === value && selected !== null)} */}
                   </Text>
                 </Pressable>
               ))}

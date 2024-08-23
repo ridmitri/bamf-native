@@ -1,0 +1,24 @@
+# learn.yaml
+appId: com.ridmitri.bamf
+
+onFlowComplete:
+  # go to landing screen
+  - tapOn:
+      id: "toggle-drawer"
+  - tapOn: "Lernen"
+
+---
+- assertVisible: "Lernen"
+- assertVisible: "In Deutschland dürfen Menschen.*"
+- assertVisible: "1/310"
+- tapOn:
+    id: "favorite-icon"
+- tapOn:
+    id: "toggle-drawer"
+- tapOn: "Gespeicherte"
+- assertVisible: "Gespeicherte"
+- assertVisible: "1/1"
+- assertVisible: "In Deutschland dürfen Menschen.*"
+- tapOn:
+    id: "favorite-icon"
+- assertVisible: "Die Liste ist leer"

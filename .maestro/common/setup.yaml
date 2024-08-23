@@ -1,0 +1,21 @@
+appId: com.ridmitri.bamf
+---
+
+# Launch app manually with --clear flag on macos
+# - launchApp:
+#     clearState: true
+
+# Expo Development Build Specific
+- runFlow:
+    when:
+      visible: "http://localhost:8081"
+    commands:
+      - tapOn: "http://localhost:8081"
+- runFlow:
+    when:
+      visible: "Toggle performance monitor"
+    commands:
+      - swipe:
+          from:
+            text: "Toggle performance monitor"
+          direction: DOWN

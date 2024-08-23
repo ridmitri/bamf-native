@@ -10,7 +10,9 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "jest"
+    "test": "jest",
+    "start:test": "expo start --clear",
+    "maestro": "maestro test .maestro/journey/lookup.yaml"
   },
   "jest": {
     "preset": "jest-expo"

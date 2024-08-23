@@ -65,7 +65,7 @@ export default function Header(props: HeaderProps) {
             style={styles.navigation}
             onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
           >
-            <FontAwesome name={"navicon"} size={24} color={"white"} />
+            <FontAwesome name={"navicon"} size={24} color={"white"} testID="toggle-drawer"/>
           </Pressable>
         )}
         <Text style={styles.subheader}>
@@ -88,7 +88,7 @@ export default function Header(props: HeaderProps) {
         </Pressable>
         {isFavoritesScreen(route.name) && (
           <Pressable style={styles.delete} onPress={createDeleteAlert}>
-            <MaterialIcons name="delete-outline" size={24} color="white" />
+            <MaterialIcons name="delete-outline" size={24} color="white" semanticLabel="delete-icon" />
           </Pressable>
         )}
       </View>

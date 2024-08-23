@@ -10,6 +10,11 @@
     "preview": {
       "distribution": "internal"
     },
+    "maestro": {
+      "ios": {
+        "simulator": true
+      }
+    },
     "production": {}
   },
   "submit": {
