@@ -441,7 +441,7 @@
   {
     "id": "17239",
     "checkId": "17239",
-    "question": "Mit weichen Worten beginnt die deutsche Nationalhymne ?",
+    "question": "Mit welchen Worten beginnt die deutsche Nationalhymne ?",
     "options": [
       "Völker, hört die Signale ...",
       "Einigkeit und Recht und Freiheit ...",
@@ -501,7 +501,7 @@
   {
     "id": "17231",
     "checkId": "17231",
-    "question": "Zu weicher Versicherung gehört die Pflegeversicherung ?",
+    "question": "Zu welcher Versicherung gehört die Pflegeversicherung ?",
     "options": [
       "Sozialversicherung",
       "Unfallversicherung",
@@ -1066,7 +1066,7 @@
   {
     "id": "17591",
     "checkId": "17591",
-    "question": "Ab weichem Alter darf man in Deutschland an der Wahl zum\nDeutschen Bundestag teilnehmen?",
+    "question": "Ab welchem Alter darf man in Deutschland an der Wahl zum\nDeutschen Bundestag teilnehmen?",
     "options": ["16", "18", "21", "23"],
     "correct": 1
   },
@@ -1636,7 +1636,7 @@
   {
     "id": "17638",
     "checkId": "17638",
-    "question": "In Deutschland wird die Staatsgewalt geteilt. Für weiche Staatsgewalt\narbeitet ein Richter / eine Richterin? Für die ...",
+    "question": "In Deutschland wird die Staatsgewalt geteilt. Für welche Staatsgewalt\narbeitet ein Richter / eine Richterin? Für die ...",
     "options": ["Judikative", "Exekutive", "Presse", "Legislative"],
     "correct": 0
   },
@@ -1754,7 +1754,7 @@
   {
     "id": "17310",
     "checkId": "17310",
-    "question": "In weichem Jahr wurde Hitler Reichskanzier ?",
+    "question": "In welchem Jahr wurde Hitler Reichskanzier ?",
     "options": ["1923", "1927", "1933", "1936"],
     "correct": 2
   },
@@ -1828,7 +1828,7 @@
   {
     "id": "17330",
     "checkId": "17330",
-    "question": "In weichem Jahr zerstörten die Nationalsozialisten Synagogen und\njüdische Geschäfte in Deutschland?",
+    "question": "In welchem Jahr zerstörten die Nationalsozialisten Synagogen und\njüdische Geschäfte in Deutschland?",
     "options": ["1925", "1930", "1938", "1945"],
     "correct": 2
   },
@@ -1921,7 +1921,7 @@
   {
     "id": "17409",
     "checkId": "17409",
-    "question": "In weicher Besatzungszone wurde die DDR gegründet? In der ...",
+    "question": "In welcher Besatzungszone wurde die DDR gegründet? In der ...",
     "options": [
       "amerikanischen Besatzungszone",
       "französischen Besatzungszone",
@@ -2085,7 +2085,7 @@
   {
     "id": "17479",
     "checkId": "17479",
-    "question": "In weichem Jahr wurde die Mauer in Berlin gebaut ?",
+    "question": "In welchem Jahr wurde die Mauer in Berlin gebaut ?",
     "options": ["1953", "1956", "1959", "1961"],
     "correct": 3
   },
@@ -2274,7 +2274,7 @@
   {
     "id": "17501",
     "checkId": "17501",
-    "question": "In weichem Militärbündnis war die DDR Mitglied ?",
+    "question": "In welchem Militärbündnis war die DDR Mitglied ?",
     "options": [
       "in der NATO",
       "im Rheinbund",
@@ -2460,7 +2460,7 @@
   {
     "id": "17399",
     "checkId": "17399",
-    "question": "In weichem anderen Land gibt es eine große deutschsprachige\nBevölkerung?",
+    "question": "In welchem anderen Land gibt es eine große deutschsprachige\nBevölkerung?",
     "options": ["Tschechien", "Norwegen", "Spanien ", "Österreich "],
     "correct": 3
   },
@@ -2577,7 +2577,7 @@
   {
     "id": "17291",
     "checkId": "17291",
-    "question": "An weichen Orten arbeitet das Europäische Parlament?",
+    "question": "An welchen Orten arbeitet das Europäische Parlament?",
     "options": [
       "Paris, London und Den Haag",
       "Straßburg, Luxemburg und Brüssel",
@@ -2589,7 +2589,7 @@
   {
     "id": "17336",
     "checkId": "17336",
-    "question": "Durch weiche Verträge schloss sich die Bundesrepublik\nDeutschland mit anderen Staaten zur Europäischen\nWirtschaftsgemeinschaft zusammen?",
+    "question": "Durch welche Verträge schloss sich die Bundesrepublik\nDeutschland mit anderen Staaten zur Europäischen\nWirtschaftsgemeinschaft zusammen?",
     "options": [
       "durch die \"Hamburger Verträge\"",
       "durch die \"Römischen Verträge\"",
@@ -2668,7 +2668,7 @@
   {
     "id": "17202",
     "checkId": "17202",
-    "question": "Ab weichem Alter ist man in Deutschland volljährig ?",
+    "question": "Ab welchem Alter ist man in Deutschland volljährig ?",
     "options": ["16", "18", "19", "21"],
     "correct": 1
   },
@@ -2869,7 +2869,7 @@
   {
     "id": "17530",
     "checkId": "17530",
-    "question": "Zu weichem Fest tragen Menschen in Deutschland bunte Kostüme\nund Masken?",
+    "question": "Zu welchem Fest tragen Menschen in Deutschland bunte Kostüme\nund Masken?",
     "options": [
       "am Rosenmontag",
       "am Maifeiertag",
@@ -3266,7 +3266,7 @@
   {
     "id": "17548",
     "checkId": "17548",
-    "question": "Aus weichem Land sind die meisten Migranten / Migrantinnen nach\nDeutschland gekommen?",
+    "question": "Aus welchem Land sind die meisten Migranten / Migrantinnen nach\nDeutschland gekommen?",
     "options": ["Italien", "Polen", "Marokko", "Türkei"],
     "correct": 3
   },
@@ -3297,7 +3297,7 @@
   {
     "id": "17288",
     "checkId": "17288",
-    "question": "Aus weichem Land kamen die ersten Gastarbeiter /\nGastarbeiterinnen in die Bundesrepublik Deutschland?",
+    "question": "Aus welchem Land kamen die ersten Gastarbeiter /\nGastarbeiterinnen in die Bundesrepublik Deutschland?",
     "options": ["Italien", "Spanien", "Portugal", "Türkei"],
     "correct": 0
   },
@@ -3325,7 +3325,7 @@
   {
     "id": "17490",
     "checkId": "17490",
-    "question": "Ab weichem Alter darf man in Berlin bei Kommunalwahlen (Wahl\nder Bezirksverordnetenversammlung) wählen?",
+    "question": "Ab welchem Alter darf man in Berlin bei Kommunalwahlen (Wahl\nder Bezirksverordnetenversammlung) wählen?",
     "options": ["14", "16", "18", "20"],
     "correct": 1
   },
@@ -3377,7 +3377,7 @@
   {
     "id": "17254",
     "checkId": "17254",
-    "question": "Welchen Senator / weiche Senatorin hat Berlin nicht?",
+    "question": "Welchen Senator / welche Senatorin hat Berlin nicht?",
     "options": [
       "Finanzsenator / Finanzsenatorin",
       "Innensenator / Innensenatorin ",
